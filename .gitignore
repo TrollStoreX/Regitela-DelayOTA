@@ -1,0 +1,16 @@
+.theos/
+packages/
+Payload/
+*.ipa
+*.deb
+xcuserdata/
+DerivedData/
+build/
+.DS_Store
+
+# Vendored kernel exploit (licensed separately, kept out of the public repo)
+/kernel/
+/kernel-deps/
+
+# Local release notes
+/HowToBuild.txt
