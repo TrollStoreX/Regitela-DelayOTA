@@ -87,7 +87,7 @@ private struct HomeView: View {
             .padding(16)
         }
         .background { GlassBackdrop() }
-        .navigationTitle("Regitela")
+        .navigationTitle("Delayed OTA")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
@@ -209,7 +209,7 @@ private struct CountdownCard: View {
         let minutes = (seconds % 3600) / 60
         let secs = seconds % 60
         if days > 0 {
-            return String(format: "%dd %02d:%02d:%02d", days, hours, minutes, secs)
+            return String(format: "%d%@ %02d:%02d:%02d", days, String(localized: "d"), hours, minutes, secs)
         }
         return String(format: "%02d:%02d:%02d", hours, minutes, secs)
     }
@@ -297,7 +297,14 @@ private struct DelayedOTAEntryRow: View {
                 }
                 .glassButtonStyle()
                 .disabled(busy)
-                .accessibilityLabel("Download Profile")
+                .accessibilityLabel("Install Profile")
+                .contextMenu {
+                    Button {
+                        share()
+                    } label: {
+                        Label("Share Profile", systemImage: "square.and.arrow.up")
+                    }
+                }
             }
         }
         .padding(.vertical, 8)
@@ -315,6 +322,20 @@ private struct DelayedOTAEntryRow: View {
     }
 
     private func download() {
+        busy = true
+        Task {
+            do {
+                let url = try await store.makeProfile(for: entry)
+                try ProfileInstaller.shared.install(profileAt: url)
+            } catch {
+                profileError = describeError(error)
+                print("profile failed for \(entry.title): \(describeError(error))")
+            }
+            busy = false
+        }
+    }
+
+    private func share() {
         busy = true
         Task {
             do {
@@ -410,7 +431,7 @@ private struct AboutView: View {
                         .resizable()
                         .frame(width: 72, height: 72)
                         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
-                    Text("Regitela")
+                    Text("Delayed OTA")
                         .font(.title2.weight(.semibold))
                     Text(version)
                         .font(.subheadline)
@@ -423,6 +444,28 @@ private struct AboutView: View {
                 .frame(maxWidth: .infinity)
                 .padding(18)
                 .glassCard()
+
+                Link(destination: URL(string: "https://t.me/iOS_TrollStore")!) {
+                    HStack(spacing: 12) {
+                        Image("TelegramIcon")
+                            .resizable()
+                            .frame(width: 42, height: 42)
+                            .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text("Telegram TrollStore Channel")
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(.primary)
+                            Text("t.me/iOS_TrollStore")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                        }
+                        Spacer()
+                        Image(systemName: "arrow.up.right.square")
+                            .foregroundStyle(.secondary)
+                    }
+                    .padding(14)
+                    .glassCard(cornerRadius: 18)
+                }
 
                 VStack(alignment: .leading, spacing: 12) {
                     Text("How to Use")

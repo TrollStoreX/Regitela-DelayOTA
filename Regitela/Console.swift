@@ -38,7 +38,7 @@ final class Console: ObservableObject {
 
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "?"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "?"
-        print("Regitela \(version) (\(build))")
+        print("Delayed OTA \(version) (\(build))")
         print("system: \(ProcessInfo.processInfo.operatingSystemVersionString)")
         print("app group: \(accessibleGroup ?? "none")")
         if isUnsandboxed {
@@ -52,13 +52,13 @@ final class Console: ObservableObject {
         let formatter = DateFormatter()
         formatter.locale = Locale(identifier: "en_US_POSIX")
         formatter.dateFormat = "yyyyMMdd-HHmmss"
-        let name = "Regitela-log-\(formatter.string(from: Date())).txt"
+        let name = "DelayedOTA-log-\(formatter.string(from: Date())).txt"
 
         let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
         let url = documents.appendingPathComponent(name)
 
         let header = """
-        Regitela log
+        Delayed OTA log
         Exported: \(Date().formatted(date: .abbreviated, time: .standard))
         System: \(ProcessInfo.processInfo.operatingSystemVersionString)
 

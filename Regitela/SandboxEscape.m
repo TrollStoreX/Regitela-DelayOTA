@@ -270,7 +270,7 @@ NSString *worse_query_group(void) {
             }
         }
     }
-    [groups addObject: @"group.com.ichitaso.regitela"];
+    [groups addObject: @"group.com.trollstorex.delayedota"];
 
     NSFileManager *files = [NSFileManager defaultManager];
     for (NSString *group in groups) {

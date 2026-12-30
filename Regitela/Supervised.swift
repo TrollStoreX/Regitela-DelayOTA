@@ -35,8 +35,10 @@ private enum SupervisedService {
         // Read back so the switch only reports the state that actually stuck.
         let actual = try read()
         guard actual == enabled else {
+            let expectedText = enabled ? String(localized: "ON") : String(localized: "OFF")
+            let actualText = actual ? String(localized: "ON") : String(localized: "OFF")
             throw NSError(domain: "Regitela", code: 2, userInfo: [
-                NSLocalizedDescriptionKey: "Read-back mismatch: expected \(enabled), got \(actual)."
+                NSLocalizedDescriptionKey: String(localized: "Read-back mismatch: expected \(expectedText), got \(actualText).")
             ])
         }
     }

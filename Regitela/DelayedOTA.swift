@@ -31,14 +31,9 @@ struct DelayedOTACategory: Identifiable, Hashable {
     var id: String { title }
 
     var localizedTitle: String {
-        switch title {
-        case "iOS (devices supporting iOS 27)":
-            return String(localized: "iOS (devices supporting iOS 27)")
-        case "iPadOS (devices supporting iPadOS 27)":
-            return String(localized: "iPadOS (devices supporting iPadOS 27)")
-        default:
-            return title
-        }
+        // Category titles come from the data source; translations for
+        // the known titles live in Localizable.xcstrings.
+        String(localized: String.LocalizationValue(title))
     }
 }
 
@@ -106,7 +101,7 @@ final class DelayedOTAStore: ObservableObject {
             var request = URLRequest(url: Self.sourceURL)
             request.cachePolicy = .reloadIgnoringLocalCacheData
             request.timeoutInterval = 20
-            request.setValue("Regitela/1.3.0", forHTTPHeaderField: "User-Agent")
+            request.setValue("DelayedOTA/1.3.0", forHTTPHeaderField: "User-Agent")
 
             let (data, response) = try await URLSession.shared.data(for: request)
             if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
@@ -190,7 +185,7 @@ final class DelayedOTAStore: ObservableObject {
             "PayloadVersion": 1,
             "PayloadDisplayName": "OTA Delay - \(delay) Days",
             "PayloadDescription": "Delay updates for \(delay) days",
-            "PayloadOrganization": "Regitela",
+            "PayloadOrganization": "Delayed OTA",
             "PayloadRemovalDisallowed": false,
         ]
         let data = (try? PropertyListSerialization.data(
@@ -275,7 +270,7 @@ private enum DelayedOTAParser {
                 )
             }
             if !entries.isEmpty {
-                categories.append(DelayedOTACategory(title: title, entries: entries))
+                categories.append(DelayedOTACategory(title: title, entries: entries.sortedByVersionAscending))
             }
         }
 
@@ -359,7 +354,7 @@ private enum DelayedOTASnapshot {
                 mdmUnavailable: mdm,
                 delayDays: delay
             )
-        }
+        }.sortedByVersionAscending
     }
 
     static var categories: [DelayedOTACategory] {
@@ -371,5 +366,23 @@ private enum DelayedOTASnapshot {
                 title: "iPadOS (devices supporting iPadOS 27)",
                 entries: entries(platform: "iPadOS", category: "iPadOS (devices supporting iPadOS 27)")),
         ]
+    }
+}
+
+
+extension Array where Element == DelayedOTAEntry {
+    /// Smallest version first, e.g. 26.7.1 above 27.0.1.
+    var sortedByVersionAscending: [DelayedOTAEntry] {
+        sorted { a, b in
+            let av = a.version.split(separator: ".").map { Int($0) ?? 0 }
+            let bv = b.version.split(separator: ".").map { Int($0) ?? 0 }
+            for i in 0..<max(av.count, bv.count) {
+                let x = i < av.count ? av[i] : 0
+                let y = i < bv.count ? bv[i] : 0
+                if x != y { return x < y }
+            }
+            if a.alternate != b.alternate { return !a.alternate }
+            return (a.build ?? "") < (b.build ?? "")
+        }
     }
 }
