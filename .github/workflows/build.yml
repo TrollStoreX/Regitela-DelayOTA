@@ -45,7 +45,7 @@ jobs:
             CODE_SIGNING_ALLOWED=NO \
             CODE_SIGNING_REQUIRED=NO \
             DEVELOPMENT_TEAM= \
-            IPHONEOS_DEPLOYMENT_TARGET=17.0 \
+            IPHONEOS_DEPLOYMENT_TARGET=14.0 \
             build
 
       - name: Package IPA
@@ -56,17 +56,27 @@ jobs:
           ldid -e "$APP/Regitela"
           VERSION=$(grep -m1 'MARKETING_VERSION' Regitela.xcodeproj/project.pbxproj | sed -E 's/.*= *"?([^";]*)"?;.*/\1/')
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
-          rm -rf Payload "Regitela_${VERSION}.ipa"
+          rm -rf Payload "Regitela_${VERSION}.ipa" "DelayedOTA_${VERSION}.tipa"
           mkdir Payload
           cp -a "$APP" Payload/
           zip -qry9 "Regitela_${VERSION}.ipa" Payload
+          # TrollStore variant: same app, private entitlements, .tipa
+          ldid -SRegitela/TrollStore.entitlements "$APP/Regitela"
+          ldid -e "$APP/Regitela"
+          rm -rf Payload
+          mkdir Payload
+          cp -a "$APP" Payload/
+          zip -qry9 "DelayedOTA_${VERSION}.tipa" Payload
           unzip -l "Regitela_${VERSION}.ipa" | head -40
+          ls -lh "Regitela_${VERSION}.ipa" "DelayedOTA_${VERSION}.tipa"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
           name: Regitela-IPA
-          path: Regitela_*.ipa
+          path: |
+            Regitela_*.ipa
+            DelayedOTA_*.tipa
           if-no-files-found: error
 
       - name: Publish release
@@ -75,6 +85,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v${VERSION}-build${GITHUB_RUN_NUMBER}"
-          gh release create "$TAG" "Regitela_${VERSION}.ipa" \
+          gh release create "$TAG" "Regitela_${VERSION}.ipa" "DelayedOTA_${VERSION}.tipa" \
             --title "Regitela ${VERSION} (build ${GITHUB_RUN_NUMBER})" \
-            --notes "Unsigned IPA. Install with iLoader or AltStore Classic so the App Group entitlement is kept. Do not use Sideloadly."
+            --notes "Unsigned IPA (iOS 14+): install with iLoader or AltStore Classic so the App Group entitlement is kept. Do not use Sideloadly. DelayedOTA .tipa: TrollStore build with private entitlements."
