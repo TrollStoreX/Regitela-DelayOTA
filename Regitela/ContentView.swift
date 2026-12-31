@@ -215,6 +215,7 @@ private struct OTAGuideSteps: View {
             L("Install the matching Delayed OTA profile below on the day you want to update, then check for updates in Settings."),
             L("Only install the update if Settings shows exactly the target version. If it shows a higher version, don't install it."),
             L("If the target version doesn't appear, remove the profile, restart the device, and install the profile again."),
+            L("If the version still doesn't appear, try Reset All Settings!"),
             L("After updating, remove the Delayed OTA profile and turn Supervised Mode off."),
             L("TrollStore 3.0 hasn't announced supported versions yet, update with caution! It is confirmed not to support iOS 27."),
             L("No confirmed jailbreak support for iOS 27 yet either. Stay on the lowest iOS 27 version possible and don't update to the latest."),
@@ -226,14 +227,15 @@ private struct OTAGuideSteps: View {
             ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
                 HStack(alignment: .top, spacing: 10) {
                     Text("\(index + 1)")
-                        .font(.footnote.bold())
-                        .foregroundColor(.white)
-                        .frame(width: 20, height: 20)
-                        .background(Color.accentColor)
+                        .font(.body.bold())
+                        .foregroundColor((7...10).contains(index) ? .red : .white)
+                        .frame(width: 28, height: 28)
+                        .background((7...10).contains(index) ? Color.red.opacity(0.15) : Color.accentColor)
                         .clipShape(Circle())
+                        .padding(.top, 1)
                     Text(step)
-                        .font(.footnote)
-                        .foregroundColor(.secondary)
+                        .font(.body)
+                        .foregroundColor((7...10).contains(index) ? .red : .secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
             }
@@ -391,6 +393,8 @@ private struct DelayedOTAEntryRow: View {
     @State private var profileURL: ShareItem?
     @State private var profileError: String?
     @State private var busy = false
+    @State private var now = Date()
+    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
         HStack(alignment: .center, spacing: 10) {
@@ -427,13 +431,14 @@ private struct DelayedOTAEntryRow: View {
 
             if let expiry = entry.expiry, !entry.isLatest {
                 VStack(alignment: .trailing, spacing: 2) {
-                    Text(remainingText(until: expiry))
+                    Text(remainingDaysText(until: expiry, now: now))
                         .font(.subheadline.weight(.semibold).monospacedDigit())
                         .foregroundColor(expiry.timeIntervalSinceNow < 7 * 86400 ? .orange : .secondary)
-                    Text(L("remaining"))
-                        .font(.caption2)
+                    Text(remainingTimeText(until: expiry, now: now))
+                        .font(.caption2.monospacedDigit())
                         .foregroundColor(.secondary)
                 }
+                .padding(.trailing, 36)
             }
 
             if entry.canDownload {
@@ -460,6 +465,9 @@ private struct DelayedOTAEntryRow: View {
             }
         }
         .padding(.vertical, 8)
+        .onReceive(timer) { date in
+            now = date
+        }
         .sheet(item: $profileURL) { item in
             ShareSheet(items: [item.url])
         }
@@ -473,15 +481,17 @@ private struct DelayedOTAEntryRow: View {
         }
     }
 
-    private func remainingText(until expiry: Date) -> String {
-        let seconds = Int(expiry.timeIntervalSinceNow)
+    private func remainingDaysText(until expiry: Date, now: Date) -> String {
+        let seconds = Int(expiry.timeIntervalSince(now))
         if seconds <= 0 { return L("Expired") }
-        let days = seconds / 86400
-        let hours = (seconds % 86400) / 3600
-        if days > 0 {
-            return String(format: "%d%@ %dh", days, L("d"), hours)
-        }
-        return String(format: "%dh %dm", hours, (seconds % 3600) / 60)
+        return String(format: "%d%@", seconds / 86400, L("d"))
+    }
+
+    private func remainingTimeText(until expiry: Date, now: Date) -> String {
+        let seconds = Int(expiry.timeIntervalSince(now))
+        if seconds <= 0 { return "" }
+        let rest = seconds % 86400
+        return String(format: "%02d:%02d:%02d", rest / 3600, (rest % 3600) / 60, rest % 60)
     }
 
     private func download() {

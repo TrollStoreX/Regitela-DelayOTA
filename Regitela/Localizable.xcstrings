@@ -6450,6 +6450,22 @@
           }
         }
       }
+    },
+    "If the version still doesn't appear, try Reset All Settings!": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果实在刷不出版本！尝试还原手机设置！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果實在刷不出版本！嘗試還原手機設定！"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
