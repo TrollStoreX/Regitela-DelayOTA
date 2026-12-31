@@ -32,4 +32,15 @@ void worse_query_release(int64_t handle);
 NSString * _Nullable worse_query_group(void);
 NSString * _Nullable worse_query_last_extension_class(void);
 
+/// Runs `path` with `args` as root (uid 0 / gid 0) using the same persona
+/// spawn attributes TrollStore itself uses (see TSUtil.m spawnRoot). Requires
+/// the `com.apple.private.persona-mgmt` entitlement.
+///
+/// Returns a dictionary:
+///   @"spawnError": NSNumber, posix_spawn error code (0 when the child ran)
+///   @"status":     NSNumber, exit code (or 128 + signal number if killed)
+///   @"stdout":     NSString, captured standard output
+///   @"stderr":     NSString, captured standard error
+NSDictionary<NSString *, id> * _Nonnull rgt_spawn_root(NSString * _Nonnull path, NSArray<NSString *> * _Nullable args);
+
 #endif /* SandboxEscape_h */

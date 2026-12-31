@@ -22,6 +22,10 @@
 #include <stdlib.h>
 #include <xpc/xpc.h>
 #include <sys/stat.h>
+#include <sys/wait.h>
+#include <fcntl.h>
+#include <errno.h>
+#include <spawn.h>
 #include <string.h>
 #include "SandboxEscape.h"
 
@@ -283,4 +287,132 @@ void worse_query_release(int64_t handle) {
     if (handle < 0) return;
     sandbox_extension_release_fn release_extension = (sandbox_extension_release_fn)dlsym(RTLD_DEFAULT, "sandbox_extension_release");
     if (release_extension) release_extension(handle);
+}
+
+#pragma mark - root spawn
+
+// Same trick as TrollStore's spawnRoot (Shared/TSUtil.m): posix_spawn with the
+// persona spawn attributes makes the child start as uid 0 / gid 0. Needs
+// `com.apple.private.persona-mgmt` in the signing entitlements.
+#define RGT_PERSONA_FLAGS_OVERRIDE 1
+
+// Resolved with dlsym so the build does not depend on private SDK headers.
+typedef int (*rgt_persona_np_fn)(posix_spawnattr_t *, uid_t, uint32_t);
+typedef int (*rgt_persona_id_fn)(posix_spawnattr_t *, uid_t);
+
+static rgt_persona_np_fn rgt_persona_np(void) {
+    static rgt_persona_np_fn fn;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ fn = (rgt_persona_np_fn)dlsym(RTLD_DEFAULT, "posix_spawnattr_set_persona_np"); });
+    return fn;
+}
+
+static rgt_persona_id_fn rgt_persona_uid(void) {
+    static rgt_persona_id_fn fn;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ fn = (rgt_persona_id_fn)dlsym(RTLD_DEFAULT, "posix_spawnattr_set_persona_uid_np"); });
+    return fn;
+}
+
+static rgt_persona_id_fn rgt_persona_gid(void) {
+    static rgt_persona_id_fn fn;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{ fn = (rgt_persona_id_fn)dlsym(RTLD_DEFAULT, "posix_spawnattr_set_persona_gid_np"); });
+    return fn;
+}
+
+static NSString *rgt_read_all(NSString *path) {
+    NSData *data = [NSData dataWithContentsOfFile:path];
+    if (!data.length) return @"";
+    NSString *text = [[NSString alloc] initWithData:data encoding:NSUTF8StringEncoding];
+    if (text) return text;
+    return [[NSString alloc] initWithData:data encoding:NSISOLatin1StringEncoding] ?: @"";
+}
+
+NSDictionary<NSString *, id> *rgt_spawn_root(NSString *path, NSArray<NSString *> *args) {
+    if (!path.length) {
+        return @{ @"spawnError": @(EINVAL), @"status": @(-1), @"stdout": @"", @"stderr": @"invalid path" };
+    }
+
+    NSMutableArray<NSString *> *argvList = [NSMutableArray arrayWithObject:path];
+    if (args.count) [argvList addObjectsFromArray:args];
+    NSUInteger argCount = argvList.count;
+    char **argv = (char **)calloc(argCount + 1, sizeof(char *));
+    if (!argv) {
+        return @{ @"spawnError": @(ENOMEM), @"status": @(-1), @"stdout": @"", @"stderr": @"out of memory" };
+    }
+    for (NSUInteger i = 0; i < argCount; i++) {
+        argv[i] = strdup(argvList[i].UTF8String);
+    }
+    argv[argCount] = NULL;
+
+    NSString *stamp = [NSTemporaryDirectory() stringByAppendingPathComponent:
+                       [NSString stringWithFormat:@"rgt-root-%@", NSUUID.UUID.UUIDString]];
+    NSString *outPath = [stamp stringByAppendingString:@".out"];
+    NSString *errPath = [stamp stringByAppendingString:@".err"];
+    const char *outFS = outPath.fileSystemRepresentation;
+    const char *errFS = errPath.fileSystemRepresentation;
+    int outFd = open(outFS, O_CREAT | O_WRONLY | O_TRUNC, 0600);
+    int errFd = open(errFS, O_CREAT | O_WRONLY | O_TRUNC, 0600);
+    int devNull = open("/dev/null", O_RDONLY);
+
+    NSDictionary<NSString *, id> *result = nil;
+    if (outFd < 0 || errFd < 0) {
+        int code = errno;
+        result = @{ @"spawnError": @(code), @"status": @(-1), @"stdout": @"",
+                    @"stderr": [NSString stringWithFormat:@"cannot create capture files: %s", strerror(code)] };
+    } else {
+        posix_spawn_file_actions_t actions;
+        posix_spawn_file_actions_init(&actions);
+        if (devNull >= 0) posix_spawn_file_actions_adddup2(&actions, devNull, STDIN_FILENO);
+        posix_spawn_file_actions_adddup2(&actions, outFd, STDOUT_FILENO);
+        posix_spawn_file_actions_adddup2(&actions, errFd, STDERR_FILENO);
+        posix_spawn_file_actions_addclose(&actions, outFd);
+        posix_spawn_file_actions_addclose(&actions, errFd);
+
+        posix_spawnattr_t attr;
+        posix_spawnattr_init(&attr);
+        BOOL personaApplied = NO;
+        if (rgt_persona_np() && rgt_persona_uid() && rgt_persona_gid()) {
+            rgt_persona_np()(&attr, 99, RGT_PERSONA_FLAGS_OVERRIDE);
+            rgt_persona_uid()(&attr, 0);
+            rgt_persona_gid()(&attr, 0);
+            personaApplied = YES;
+        }
+
+        pid_t pid = 0;
+        int spawnError = posix_spawn(&pid, path.fileSystemRepresentation, &actions, &attr, argv, NULL);
+        posix_spawnattr_destroy(&attr);
+        posix_spawn_file_actions_destroy(&actions);
+
+        if (spawnError != 0) {
+            result = @{ @"spawnError": @(spawnError), @"status": @(-1), @"stdout": @"",
+                        @"stderr": [NSString stringWithFormat:@"posix_spawn(%@) failed: %s (%d)",
+                                    path, strerror(spawnError), spawnError] };
+        } else {
+            int waitStatus = 0;
+            while (waitpid(pid, &waitStatus, 0) < 0) {
+                if (errno == EINTR) continue;
+                break;
+            }
+            int status = WIFEXITED(waitStatus) ? WEXITSTATUS(waitStatus)
+                       : (WIFSIGNALED(waitStatus) ? (128 + WTERMSIG(waitStatus)) : -1);
+            NSString *errText = rgt_read_all(errPath);
+            if (!personaApplied) {
+                errText = [errText stringByAppendingString:
+                           @"\n[persona spawn attributes unavailable - child ran without root persona]"];
+            }
+            result = @{ @"spawnError": @0, @"status": @(status),
+                        @"stdout": rgt_read_all(outPath), @"stderr": errText };
+        }
+    }
+
+    if (outFd >= 0) close(outFd);
+    if (errFd >= 0) close(errFd);
+    if (devNull >= 0) close(devNull);
+    for (NSUInteger i = 0; i < argCount; i++) free(argv[i]);
+    free(argv);
+    [[NSFileManager defaultManager] removeItemAtPath:outPath error:nil];
+    [[NSFileManager defaultManager] removeItemAtPath:errPath error:nil];
+    return result;
 }

@@ -1,11 +1,16 @@
 import SwiftUI
 import Darwin
 
-// Block / unblock OTA updates the TrollStore way: lock an empty
-// /var/MobileSoftwareUpdate/MobileAsset/AssetsV2 with the system immutable
-// flag so softwareupdated can't download assets into it. Turning the switch
-// off clears the flags again for users who blocked updates before.
-// Needs the unsandboxed (TrollStore / jailbreak) install and root.
+// Block / unblock OTA updates the chflags way (see chflags_trollhelper/disable_updates.md):
+// lock an empty /var/MobileSoftwareUpdate/MobileAsset/AssetsV2 with the system
+// immutable flags so the update daemons can't download assets into it.
+//
+// The app itself runs as mobile (uid 501) even when installed with TrollStore, so
+// chflags(SF_IMMUTABLE) / killall of root daemons can't work in-process. Every
+// mutating step is therefore run through a child process started with the
+// TrollStore persona spawn attributes (uid 0 / gid 0, needs the
+// com.apple.private.persona-mgmt entitlement), i.e. the same mechanism
+// TrollStore's own spawnRoot() uses.
 private enum UpdateBlockService {
     static let mobileAsset = "/var/MobileSoftwareUpdate/MobileAsset"
     static let assetsV2 = "/var/MobileSoftwareUpdate/MobileAsset/AssetsV2"
@@ -15,88 +20,133 @@ private enum UpdateBlockService {
         "com.apple.MobileSoftwareUpdate.CleanupPreparePathService",
         "Preferences",
     ]
-    // schg / uchg and friends
+    // SF_IMMUTABLE | SF_APPEND | UF_IMMUTABLE | UF_APPEND
     private static let lockFlags: UInt32 = 0x00020000 | 0x00040000 | 0x00000002 | 0x00000004
 
+    // MARK: - State
+
     static func isBlocked() -> Bool {
-        // Check MobileAsset itself and its immediate children too, not just
-        // AssetsV2: users who blocked updates with another method may have
-        // lock flags elsewhere, and the switch must still show ON so they
-        // can turn it off to cancel that previous block.
-        func hasLockFlags(_ path: String) -> Bool {
+        // Look at MobileAsset itself, AssetsV2 and MobileAsset's direct children:
+        // another tool may have locked them (with SF_* or UF_* flags), and the
+        // switch must still show ON so it can be turned off again.
+        func flags(of path: String) -> UInt32? {
             var st = stat()
-            guard lstat(path, &st) == 0 else { return false }
-            return st.st_flags & 0x00060000 != 0 // schg / sappend only
+            guard lstat(path, &st) == 0 else { return nil }
+            return st.st_flags
         }
-        if hasLockFlags(mobileAsset) || hasLockFlags(assetsV2) { return true }
+        if let f = flags(of: assetsV2), f & lockFlags != 0 { return true }
+        if let f = flags(of: mobileAsset), f & lockFlags != 0 { return true }
         let children = (try? FileManager.default.contentsOfDirectory(atPath: mobileAsset)) ?? []
-        return children.contains { hasLockFlags(mobileAsset + "/" + $0) }
+        return children.contains { name in
+            guard let f = flags(of: mobileAsset + "/" + name) else { return false }
+            return f & lockFlags != 0
+        }
+    }
+
+    static func describeState() -> String {
+        func describe(_ path: String) -> String {
+            var st = stat()
+            let name = (path as NSString).lastPathComponent
+            guard lstat(path, &st) == 0 else { return "\(name): stat failed (errno \(errno))" }
+            return "\(name): uid \(st.st_uid) gid \(st.st_gid) mode \(String(st.st_mode & 0o7777, radix: 8)) flags 0x\(String(st.st_flags, radix: 16))"
+        }
+        return [describe(mobileAsset), describe(assetsV2),
+                "app uid \(getuid()) euid \(geteuid())"].joined(separator: "\n")
+    }
+
+    // MARK: - Apply
+
+    struct StepResult {
+        let command: String
+        let status: Int32
+        let output: String
     }
 
     static func setBlocked(_ blocked: Bool) throws {
-        if getuid() != 0 { setuid(0) }
-        print("update block: uid \(getuid()) target \(blocked ? "on" : "off")")
-        if blocked { killDaemons() }
-        clearFlagsRecursively(mobileAsset)
+        let lockPrefix = "export PATH=/usr/bin:/bin:/usr/sbin:/sbin; "
+        print("update block: uid \(getuid()) euid \(geteuid()) target \(blocked ? "on" : "off")")
 
-        let fm = FileManager.default
-        if blocked {
-            try? fm.removeItem(atPath: assetsV2)
-            try fm.createDirectory(atPath: assetsV2, withIntermediateDirectories: true)
-            chmod(assetsV2, 0o777)
-            chown(assetsV2, 501, 501) // mobile:mobile
-            guard chflags(assetsV2, 0x00020000) == 0 else {
-                throw posixError("chflags schg")
+        var transcript: [String] = []
+        var failure: StepResult?
+
+        func run(_ command: String, fatal: Bool) {
+            let result = runRoot(lockPrefix + command)
+            let line = "$ \(command) → \(result.status == Int32.min ? "spawn error \(result.spawnError)" : "exit \(result.status)")"
+            transcript.append(line)
+            if !result.output.isEmpty {
+                transcript.append(result.output.trimmingCharacters(in: .whitespacesAndNewlines))
             }
+            print("update block: " + line)
+            if !result.output.isEmpty {
+                print("update block: " + result.output.trimmingCharacters(in: .whitespacesAndNewlines))
+            }
+            if fatal && (result.status != 0 || result.spawnError != 0) && failure == nil {
+                failure = StepResult(command: command, status: result.status, output: result.output)
+            }
+        }
+
+        // 1. Stop the update daemons first so they don't hold the folder open.
+        run(killCommand(), fatal: false)
+
+        if blocked {
+            // 2. Reference: chflags -R noschg,noschange,nosimmutable MobileAsset/
+            run("chflags -R noschg,noschange,nosimmutable '\(mobileAsset)/'", fatal: false)
+            // 3. Reference: rm -rf AssetsV2 && mkdir -p AssetsV2
+            run("rm -rf '\(assetsV2)'", fatal: true)
+            run("mkdir -p '\(assetsV2)'", fatal: true)
+            // 4. chmod -R 0777 && chown -R mobile:mobile
+            run("chmod -R 0777 '\(assetsV2)'", fatal: true)
+            run("chown -R 501:501 '\(assetsV2)'", fatal: true)
+            // 5. chflags schg,schange,simmutable AssetsV2
+            run("chflags schg,schange,simmutable '\(assetsV2)'", fatal: true)
         } else {
             // Cancel: chflags -R noschg,noschange,nosimmutable MobileAsset/
-            clearFlagsRecursively(mobileAsset)
+            run("chflags -R noschg,noschange,nosimmutable '\(mobileAsset)/'", fatal: true)
         }
-        if blocked { killDaemons() }
 
+        // 6. Stop the daemons again so they re-read the folder state.
+        run(killCommand(), fatal: false)
+
+        if let failure = failure {
+            let detail = failure.output.trimmingCharacters(in: .whitespacesAndNewlines)
+            let text = String(format: L("Failed: %@"), "\(failure.command) → exit \(failure.status)"
+                              + (detail.isEmpty ? "" : "\n\(detail)")
+                              + "\n" + describeState())
+            throw NSError(domain: "Regitela.updateblock", code: Int(failure.status), userInfo: [
+                NSLocalizedDescriptionKey: text
+            ])
+        }
+
+        // Read back (as mobile; the app is unsandboxed) so the switch only
+        // reports the state that actually stuck.
         let actual = isBlocked()
         print("update block: read-back \(actual ? "blocked" : "unblocked")")
         guard actual == blocked else {
-            throw NSError(domain: "Regitela", code: 3, userInfo: [
+            throw NSError(domain: "Regitela.updateblock", code: 3, userInfo: [
                 NSLocalizedDescriptionKey: String(format: L("Read-back mismatch: expected %@, got %@."),
                                                   blocked ? L("ON") : L("OFF"),
                                                   actual ? L("ON") : L("OFF"))
+                    + "\n" + describeState()
             ])
         }
     }
 
-    private static func killDaemons() {
-        for name in daemons {
-            var pid: pid_t = 0
-            let argv: [UnsafeMutablePointer<CChar>?] = [strdup("killall"), strdup("-9"), strdup(name), nil]
-            defer { argv.forEach { free($0) } }
-            if posix_spawn(&pid, "/usr/bin/killall", nil, nil, argv, nil) == 0 {
-                var status: Int32 = 0
-                waitpid(pid, &status, 0)
-            }
-        }
+    private static func killCommand() -> String {
+        // killall reports an error when a daemon isn't running; that's fine.
+        "for n in \(daemons.joined(separator: " ")); do killall -9 \"$n\" >/dev/null 2>&1; done; exit 0"
     }
 
-    private static func clearFlagsRecursively(_ root: String) {
-        func clear(_ path: String) {
-            var st = stat()
-            guard lstat(path, &st) == 0 else { return }
-            let cleaned = st.st_flags & ~lockFlags
-            if cleaned != st.st_flags { chflags(path, cleaned) }
+    private static func runRoot(_ command: String) -> (status: Int32, spawnError: Int32, output: String) {
+        let result = rgt_spawn_root("/bin/sh", ["-c", command])
+        let spawnError = (result["spawnError"] as? NSNumber)?.int32Value ?? -1
+        let status = (result["status"] as? NSNumber)?.int32Value ?? -1
+        let out = (result["stdout"] as? String) ?? ""
+        let err = (result["stderr"] as? String) ?? ""
+        let merged = [out, err].filter { !$0.isEmpty }.joined(separator: "\n")
+        if spawnError != 0 {
+            return (Int32.min, spawnError, merged.isEmpty ? "posix_spawn failed (\(spawnError))" : merged)
         }
-        clear(root)
-        if let enumerator = FileManager.default.enumerator(atPath: root) {
-            for case let name as String in enumerator {
-                clear(root + "/" + name)
-            }
-        }
-    }
-
-    private static func posixError(_ what: String) -> NSError {
-        let code = errno
-        return NSError(domain: "Regitela.posix", code: Int(code), userInfo: [
-            NSLocalizedDescriptionKey: "\(what) failed: \(String(cString: strerror(code))) (errno \(code), uid \(getuid()))"
-        ])
+        return (status, 0, merged)
     }
 }
 
@@ -146,11 +196,13 @@ struct UpdateBlockCard: View {
                     status = target ? L("Updates blocked.") : L("Update block removed.")
                 }
             } catch {
+                let message = describeError(error)
+                let actual = UpdateBlockService.isBlocked()
                 DispatchQueue.main.async {
                     busy = false
-                    blocked = UpdateBlockService.isBlocked()
+                    blocked = actual
                     failed = true
-                    status = String(format: L("Failed: %@"), describeError(error))
+                    status = message
                 }
             }
         }
