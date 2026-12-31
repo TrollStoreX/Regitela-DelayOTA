@@ -48,12 +48,21 @@ jobs:
             IPHONEOS_DEPLOYMENT_TARGET=14.0 \
             build
 
+      - name: Build root helper
+        run: |
+          APP="build/Release-iphoneos/Regitela.app"
+          test -d "$APP"
+          xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=14.0 -O2 -Wall \
+            -o "$APP/rgtroot" Regitela/rgtroot.c
+          ls -l "$APP/rgtroot"
+
       - name: Package IPA
         run: |
           APP="build/Release-iphoneos/Regitela.app"
           test -d "$APP"
           ldid -SRegitela/Regitela.entitlements "$APP/Regitela"
           ldid -e "$APP/Regitela"
+          ldid -SRegitela/Regitela.entitlements "$APP/rgtroot"
           VERSION=$(grep -m1 'MARKETING_VERSION' Regitela.xcodeproj/project.pbxproj | sed -E 's/.*= *"?([^";]*)"?;.*/\1/')
           echo "VERSION=$VERSION" >> "$GITHUB_ENV"
           rm -rf Payload "Regitela_${VERSION}.ipa" "DelayedOTA_${VERSION}.tipa"
@@ -63,6 +72,8 @@ jobs:
           # TrollStore variant: same app, private entitlements, .tipa
           ldid -SRegitela/TrollStore.entitlements "$APP/Regitela"
           ldid -e "$APP/Regitela"
+          ldid -SRegitela/TrollStore.entitlements "$APP/rgtroot"
+          ldid -e "$APP/rgtroot"
           # setuid root so the TrollStore build can chflags schg
           chmod 6755 "$APP/Regitela"
           rm -rf Payload

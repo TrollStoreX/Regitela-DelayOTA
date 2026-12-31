@@ -6,20 +6,15 @@ import Darwin
 // immutable flags so the update daemons can't download assets into it.
 //
 // The app itself runs as mobile (uid 501) even when installed with TrollStore, so
-// chflags(SF_IMMUTABLE) / killall of root daemons can't work in-process. Every
-// mutating step is therefore run through a child process started with the
+// chflags(SF_IMMUTABLE) / killall of root daemons can't work in-process. The
+// mutating work is done by the bundled "rgtroot" helper, started with the
 // TrollStore persona spawn attributes (uid 0 / gid 0, needs the
 // com.apple.private.persona-mgmt entitlement), i.e. the same mechanism
-// TrollStore's own spawnRoot() uses.
+// TrollStore's own spawnRoot() uses. It is a plain C binary: stock iOS has no
+// /bin/sh, so a shell script is not an option.
 private enum UpdateBlockService {
     static let mobileAsset = "/var/MobileSoftwareUpdate/MobileAsset"
     static let assetsV2 = "/var/MobileSoftwareUpdate/MobileAsset/AssetsV2"
-    private static let daemons = [
-        "softwareupdateservicesd",
-        "softwareupdated",
-        "com.apple.MobileSoftwareUpdate.CleanupPreparePathService",
-        "Preferences",
-    ]
     // SF_IMMUTABLE | SF_APPEND | UF_IMMUTABLE | UF_APPEND
     private static let lockFlags: UInt32 = 0x00020000 | 0x00040000 | 0x00000002 | 0x00000004
 
@@ -56,63 +51,41 @@ private enum UpdateBlockService {
 
     // MARK: - Apply
 
-    struct StepResult {
-        let command: String
-        let status: Int32
-        let output: String
+    static func helperPath() -> String {
+        Bundle.main.bundlePath + "/rgtroot"
     }
 
     static func setBlocked(_ blocked: Bool) throws {
-        let lockPrefix = "export PATH=/usr/bin:/bin:/usr/sbin:/sbin; "
-        print("update block: uid \(getuid()) euid \(geteuid()) target \(blocked ? "on" : "off")")
+        let helper = helperPath()
+        print("update block: target \(blocked ? "on" : "off") helper \(helper)")
+        print("update block: " + describeState())
+        print("update block: /bin/sh exists: \(FileManager.default.fileExists(atPath: "/bin/sh"))")
+        guard FileManager.default.isExecutableFile(atPath: helper) else {
+            throw NSError(domain: "Regitela.updateblock", code: 4, userInfo: [
+                NSLocalizedDescriptionKey: String(format: L("Failed: %@"), "helper rgtroot is missing from the app bundle")
+            ])
+        }
 
-        var transcript: [String] = []
-        var failure: StepResult?
-
-        func run(_ command: String, fatal: Bool) {
-            let result = runRoot(lockPrefix + command)
-            let line = "$ \(command) → \(result.status == Int32.min ? "spawn error \(result.spawnError)" : "exit \(result.status)")"
-            transcript.append(line)
-            if !result.output.isEmpty {
-                transcript.append(result.output.trimmingCharacters(in: .whitespacesAndNewlines))
-            }
-            print("update block: " + line)
-            if !result.output.isEmpty {
-                print("update block: " + result.output.trimmingCharacters(in: .whitespacesAndNewlines))
-            }
-            if fatal && (result.status != 0 || result.spawnError != 0) && failure == nil {
-                failure = StepResult(command: command, status: result.status, output: result.output)
+        let result = runRoot(helper, [blocked ? "block" : "unblock"])
+        let transcript = result.output.trimmingCharacters(in: .whitespacesAndNewlines)
+        if !transcript.isEmpty {
+            for line in transcript.split(separator: "\n") {
+                print("update block: rgtroot | \(line)")
             }
         }
 
-        // 1. Stop the update daemons first so they don't hold the folder open.
-        run(killCommand(), fatal: false)
-
-        if blocked {
-            // 2. Reference: chflags -R noschg,noschange,nosimmutable MobileAsset/
-            run("chflags -R noschg,noschange,nosimmutable '\(mobileAsset)/'", fatal: false)
-            // 3. Reference: rm -rf AssetsV2 && mkdir -p AssetsV2
-            run("rm -rf '\(assetsV2)'", fatal: true)
-            run("mkdir -p '\(assetsV2)'", fatal: true)
-            // 4. chmod -R 0777 && chown -R mobile:mobile
-            run("chmod -R 0777 '\(assetsV2)'", fatal: true)
-            run("chown -R 501:501 '\(assetsV2)'", fatal: true)
-            // 5. chflags schg,schange,simmutable AssetsV2
-            run("chflags schg,schange,simmutable '\(assetsV2)'", fatal: true)
-        } else {
-            // Cancel: chflags -R noschg,noschange,nosimmutable MobileAsset/
-            run("chflags -R noschg,noschange,nosimmutable '\(mobileAsset)/'", fatal: true)
-        }
-
-        // 6. Stop the daemons again so they re-read the folder state.
-        run(killCommand(), fatal: false)
-
-        if let failure = failure {
-            let detail = failure.output.trimmingCharacters(in: .whitespacesAndNewlines)
-            let text = String(format: L("Failed: %@"), "\(failure.command) → exit \(failure.status)"
-                              + (detail.isEmpty ? "" : "\n\(detail)")
+        if result.spawnError != 0 || result.status != 0 {
+            let reason: String
+            if result.spawnError != 0 {
+                reason = "posix_spawn(rgtroot) failed (errno \(result.spawnError))"
+            } else {
+                reason = "rgtroot \(blocked ? "block" : "unblock") exited with status \(result.status)"
+            }
+            print("update block: FAILED: \(reason)")
+            let text = String(format: L("Failed: %@"), reason
+                              + (transcript.isEmpty ? "" : "\n" + transcript)
                               + "\n" + describeState())
-            throw NSError(domain: "Regitela.updateblock", code: Int(failure.status), userInfo: [
+            throw NSError(domain: "Regitela.updateblock", code: Int(result.status), userInfo: [
                 NSLocalizedDescriptionKey: text
             ])
         }
@@ -131,13 +104,8 @@ private enum UpdateBlockService {
         }
     }
 
-    private static func killCommand() -> String {
-        // killall reports an error when a daemon isn't running; that's fine.
-        "for n in \(daemons.joined(separator: " ")); do killall -9 \"$n\" >/dev/null 2>&1; done; exit 0"
-    }
-
-    private static func runRoot(_ command: String) -> (status: Int32, spawnError: Int32, output: String) {
-        let result = rgt_spawn_root("/bin/sh", ["-c", command])
+    private static func runRoot(_ executable: String, _ args: [String]) -> (status: Int32, spawnError: Int32, output: String) {
+        let result = rgt_spawn_root(executable, args)
         let spawnError = (result["spawnError"] as? NSNumber)?.int32Value ?? -1
         let status = (result["status"] as? NSNumber)?.int32Value ?? -1
         let out = (result["stdout"] as? String) ?? ""
