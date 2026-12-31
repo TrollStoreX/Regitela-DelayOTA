@@ -130,7 +130,7 @@ struct UpdateBlockCard: View {
                 get: { blocked },
                 set: { apply($0) }
             )) {
-                Label(L("TrollStore Permanent Update Block (Zhao Nan Method)"), systemImage: "arrow.down.circle.dotted")
+                Label(L("TrollStore Permanent Update Block (Zhao Nan Method)"), systemImage: "arrow.down.circle")
                     .font(.headline)
             }
             .disabled(busy)
