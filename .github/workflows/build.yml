@@ -53,7 +53,7 @@ jobs:
           APP="build/Release-iphoneos/Regitela.app"
           test -d "$APP"
           xcrun --sdk iphoneos clang -arch arm64 -miphoneos-version-min=14.0 -O2 -Wall \
-            -o "$APP/rgtroot" Regitela/rgtroot.c
+            -o "$APP/rgtroot" Helper/rgtroot.c
           ls -l "$APP/rgtroot"
 
       - name: Package IPA
