@@ -41,13 +41,20 @@ private struct HomeView: View {
 
     @State private var exportedLog: ShareItem?
     @State private var exportError: String?
+    @State private var showGuide = false
 
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
                 CountdownCard(store: store)
 
+                OTAGuideCard()
+
                 SupervisedCard()
+
+                if isUnsandboxed {
+                    UpdateBlockCard()
+                }
 
                 Label {
                     Text("Delayed OTA profiles are not supported on iOS 27 and above. If you are on iOS 27 or above, you will not be able to use these.")
@@ -93,6 +100,19 @@ private struct HomeView: View {
             .padding(16)
         }
         .background(GlassBackdrop())
+        .onAppear {
+            if !UserDefaults.standard.bool(forKey: "guideDontShowAgain") {
+                showGuide = true
+            }
+        }
+        .sheet(isPresented: $showGuide) {
+            OTAGuideSheet {
+                showGuide = false
+            } dontShowAgain: {
+                UserDefaults.standard.set(true, forKey: "guideDontShowAgain")
+                showGuide = false
+            }
+        }
         .navigationTitle("Delayed OTA")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
@@ -164,6 +184,86 @@ private struct ShareSheet: UIViewControllerRepresentable {
     }
 
     func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
+}
+
+// MARK: - OTA guide
+
+private struct OTAGuideSteps: View {
+    private var steps: [String] {
+        [
+            L("Delete the \"tvo26 update-block profile\" in Settings > General > VPN & Device Management."),
+            L("If you ever used the Zhao Nan permanent update block, cancel it first with the switch in this app."),
+            L("Turn on Supervised Mode below, restart the device, then check the top of Settings shows it is supervised."),
+            L("Install the matching Delayed OTA profile below, then check for updates in Settings."),
+            L("If the target version doesn't appear, remove the profile, restart the device, and install the profile again."),
+            L("TrollStore 3.0 hasn't announced supported versions yet, update with caution! It is confirmed not to support iOS 27."),
+            L("No confirmed jailbreak support for iOS 27 yet either. Stay on the lowest iOS 27 version possible and don't update to the latest."),
+        ]
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            ForEach(Array(steps.enumerated()), id: \.offset) { index, step in
+                HStack(alignment: .top, spacing: 10) {
+                    Text("\(index + 1)")
+                        .font(.footnote.bold())
+                        .foregroundColor(.white)
+                        .frame(width: 20, height: 20)
+                        .background(Color.accentColor)
+                        .clipShape(Circle())
+                    Text(step)
+                        .font(.footnote)
+                        .foregroundColor(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+        }
+    }
+}
+
+private struct OTAGuideCard: View {
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Label(L("Delayed OTA Steps"), systemImage: "list.number")
+                .font(.headline)
+            OTAGuideSteps()
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassCard(cornerRadius: 18)
+    }
+}
+
+private struct OTAGuideSheet: View {
+    let understood: () -> Void
+    let dontShowAgain: () -> Void
+
+    var body: some View {
+        NavigationView {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 16) {
+                    OTAGuideSteps()
+                        .padding(16)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .glassCard(cornerRadius: 18)
+
+                    HStack(spacing: 12) {
+                        Button(L("Got It")) { understood() }
+                            .frame(maxWidth: .infinity)
+                            .glassButtonStyle()
+                        Button(L("Don't Show Again")) { dontShowAgain() }
+                            .frame(maxWidth: .infinity)
+                            .glassButtonStyle()
+                    }
+                }
+                .padding(16)
+            }
+            .background(GlassBackdrop())
+            .navigationTitle(L("Delayed OTA Steps"))
+            .navigationBarTitleDisplayMode(.inline)
+        }
+        .navigationViewStyle(StackNavigationViewStyle())
+    }
 }
 
 // MARK: - Countdown

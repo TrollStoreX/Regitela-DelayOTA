@@ -6034,6 +6034,156 @@
           }
         }
       }
+    },
+    "Locks the update asset folder so iOS can't download updates. Turn it off to cancel a previous block. TrollStore / jailbreak install only.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "锁定更新资源文件夹，系统无法下载更新。关闭可取消之前的屏蔽。仅巨魔/越狱安装可用。"
+          }
+        }
+      }
+    },
+    "Updates blocked.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已屏蔽更新。"
+          }
+        }
+      }
+    },
+    "Update block removed.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已取消屏蔽更新。"
+          }
+        }
+      }
+    },
+    "Failed: %@": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失败：%@"
+          }
+        }
+      }
+    },
+    "TrollStore Permanent Update Block (Zhao Nan Method)": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "巨魔永久屏蔽更新（赵楠方法）"
+          }
+        }
+      }
+    },
+    "Delayed OTA Steps": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "延迟 OTA 操作流程"
+          }
+        }
+      }
+    },
+    "If you ever used the Zhao Nan permanent update block, cancel it first with the switch in this app.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果曾经使用过赵楠永久屏蔽更新方法，先用本应用内的开关取消屏蔽。"
+          }
+        }
+      }
+    },
+    "Turn on Supervised Mode below, restart the device, then check the top of Settings shows it is supervised.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "开启下方设备监督模式后重启设备，重启后查看设置顶部是否显示监管。"
+          }
+        }
+      }
+    },
+    "Install the matching Delayed OTA profile below, then check for updates in Settings.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安装下方对应的延迟 OTA 描述文件，然后到设置里检查更新。"
+          }
+        }
+      }
+    },
+    "Delete the \"tvo26 update-block profile\" in Settings > General > VPN & Device Management.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请删除「设置-通用-VPN与设备管理」里的 tvo26 屏蔽更新描述文件。"
+          }
+        }
+      }
+    },
+    "If the target version doesn't appear, remove the profile, restart the device, and install the profile again.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果检测不到对应的版本更新，请卸载描述文件后重启，重新安装描述文件。"
+          }
+        }
+      }
+    },
+    "Got It": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已了解"
+          }
+        }
+      }
+    },
+    "Don't Show Again": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不再提醒"
+          }
+        }
+      }
+    },
+    "TrollStore 3.0 hasn't announced supported versions yet, update with caution! It is confirmed not to support iOS 27.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "巨魔 3.0 尚未官宣支持版本，请谨慎更新！目前已官宣巨魔 3.0 不支持 iOS 27。"
+          }
+        }
+      }
+    },
+    "No confirmed jailbreak support for iOS 27 yet either. Stay on the lowest iOS 27 version possible and don't update to the latest.": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 越狱也尚未有确定支持的版本，请保持 iOS 27 尽量低的版本，请勿更新到最新版本。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
