@@ -237,9 +237,34 @@ static int kill_daemons(void) {
 
 #pragma mark - main
 
+// mkdir -p: create every missing component under /var/...
+static int mkdir_p(const char *path, mode_t mode) {
+    char buf[PATH_MAX];
+    snprintf(buf, sizeof(buf), "%s", path);
+    size_t len = strlen(buf);
+    while (len > 1 && buf[len - 1] == '/') buf[--len] = '\0';
+    for (char *p = buf + 1; *p; p++) {
+        if (*p != '/') continue;
+        *p = '\0';
+        if (mkdir(buf, mode) != 0 && errno != EEXIST) {
+            fail("mkdir", buf);
+            return -1;
+        }
+        *p = '/';
+    }
+    if (mkdir(buf, mode) != 0 && errno != EEXIST) {
+        fail("mkdir", buf);
+        return -1;
+    }
+    return 0;
+}
+
 static int do_block(void) {
     int rc = 0;
     kill_daemons();
+
+    // Make sure the tree exists (iOS releases differ in which sub folders exist).
+    if (mkdir_p(MOBILE_ASSET, 0777) != 0) return 3;
 
     if (clear_flags_tree(MOBILE_ASSET) != 0) {
         fprintf(stderr, "chflags -R noschg,noschange,nosimmutable %s/: failed\n", MOBILE_ASSET);
@@ -254,8 +279,7 @@ static int do_block(void) {
     }
     say("removed %s", ASSETS_V2);
 
-    if (mkdir(ASSETS_V2, 0777) != 0 && errno != EEXIST) {
-        fail("mkdir", ASSETS_V2);
+    if (mkdir_p(ASSETS_V2, 0777) != 0) {
         return 3;
     }
     say("created %s", ASSETS_V2);
