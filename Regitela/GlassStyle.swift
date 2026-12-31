@@ -10,11 +10,14 @@ struct GlassCardModifier: ViewModifier {
                 .glassEffect(.regular, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
         } else {
             content
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
-                .overlay {
+                .background(
                     RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
-                        .strokeBorder(.white.opacity(0.25), lineWidth: 0.5)
-                }
+                        .fill(Color(.secondarySystemBackground).opacity(0.72))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                        .strokeBorder(Color.white.opacity(0.25), lineWidth: 0.5)
+                )
         }
     }
 }
@@ -30,7 +33,7 @@ extension View {
         if #available(iOS 26.0, *) {
             buttonStyle(.glass)
         } else {
-            buttonStyle(.bordered)
+            buttonStyle(BorderlessButtonStyle())
         }
     }
 }

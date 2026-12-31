@@ -1,3 +1,4 @@
+import Combine
 import SwiftUI
 import UIKit
 
@@ -7,23 +8,28 @@ struct ContentView: View {
 
     var body: some View {
         TabView {
-            NavigationStack {
+            NavigationView {
                 HomeView(console: console, store: store)
             }
+            .navigationViewStyle(StackNavigationViewStyle())
             .tabItem { Label("Home", systemImage: "house") }
 
-            NavigationStack {
+            NavigationView {
                 OldVersionsView(store: store)
             }
+            .navigationViewStyle(StackNavigationViewStyle())
             .tabItem { Label("Old Versions", systemImage: "clock.arrow.circlepath") }
 
-            NavigationStack {
+            NavigationView {
                 AboutView()
             }
+            .navigationViewStyle(StackNavigationViewStyle())
             .tabItem { Label("About", systemImage: "info.circle") }
         }
-        .onAppear { console.start() }
-        .task { await store.load() }
+        .onAppear {
+            console.start()
+            store.load()
+        }
     }
 }
 
@@ -48,7 +54,7 @@ private struct HomeView: View {
                         .font(.footnote)
                 } icon: {
                     Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.orange)
+                        .foregroundColor(.orange)
                 }
                 .padding(14)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -58,7 +64,7 @@ private struct HomeView: View {
                     HStack(spacing: 10) {
                         ProgressView()
                         Text("Loading delayed OTA resources…")
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 24)
@@ -66,10 +72,10 @@ private struct HomeView: View {
                     VStack(spacing: 10) {
                         Text(error)
                             .font(.footnote)
-                            .foregroundStyle(.red)
+                            .foregroundColor(.red)
                             .multilineTextAlignment(.center)
                         Button("Retry") {
-                            Task { await store.load(force: true) }
+                            store.load(force: true)
                         }
                         .glassButtonStyle()
                     }
@@ -86,11 +92,20 @@ private struct HomeView: View {
             }
             .padding(16)
         }
-        .background { GlassBackdrop() }
+        .background(GlassBackdrop())
         .navigationTitle("Delayed OTA")
         .navigationBarTitleDisplayMode(.inline)
         .toolbar {
-            ToolbarItem(placement: .topBarTrailing) {
+            ToolbarItem(placement: .navigationBarLeading) {
+                Button {
+                    store.load(force: true)
+                } label: {
+                    Image(systemName: "arrow.clockwise")
+                }
+                .glassButtonStyle()
+                .accessibilityLabel("Refresh")
+            }
+            ToolbarItem(placement: .navigationBarTrailing) {
                 Button {
                     exportLog()
                 } label: {
@@ -103,15 +118,14 @@ private struct HomeView: View {
         .sheet(item: $exportedLog) { item in
             ShareSheet(items: [item.url])
         }
-        .alert("Export Log", isPresented: Binding(
+        .alert(isPresented: Binding(
             get: { exportError != nil },
             set: { if !$0 { exportError = nil } }
         )) {
-            Button("OK", role: .cancel) { exportError = nil }
-        } message: {
-            Text(exportError ?? "")
+            Alert(title: Text("Export Log"),
+                  message: Text(exportError ?? ""),
+                  dismissButton: .default(Text("OK")) { exportError = nil })
         }
-        .refreshable { await store.load(force: true) }
     }
 
     private var sourceFooter: some View {
@@ -123,7 +137,7 @@ private struct HomeView: View {
             Text("Apple may pull a version at any time. Expiration dates are estimates.")
         }
         .font(.caption)
-        .foregroundStyle(.secondary)
+        .foregroundColor(.secondary)
         .frame(maxWidth: .infinity, alignment: .leading)
     }
 
@@ -156,24 +170,27 @@ private struct ShareSheet: UIViewControllerRepresentable {
 
 private struct CountdownCard: View {
     @ObservedObject var store: DelayedOTAStore
+    @State private var now = Date()
+    private let timer = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Delayed OTA Deadline", systemImage: "timer")
                 .font(.headline)
 
-            TimelineView(.periodic(from: .now, by: 1)) { context in
-                VStack(spacing: 12) {
-                    ForEach(store.countdownEntries) { entry in
-                        countdownRow(entry, now: context.date)
-                    }
-                    if store.countdownEntries.isEmpty {
-                        Text(store.isLoading ? LocalizedStringKey("Loading…") : LocalizedStringKey("No deadline data yet. Pull to refresh."))
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                    }
+            VStack(spacing: 12) {
+                ForEach(store.countdownEntries) { entry in
+                    countdownRow(entry, now: now)
                 }
+                if store.countdownEntries.isEmpty {
+                    Text(store.isLoading ? LocalizedStringKey("Loading…") : LocalizedStringKey("No deadline data yet. Pull to refresh."))
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                }
+            }
+            .onReceive(timer) { date in
+                now = date
             }
         }
         .padding(16)
@@ -190,32 +207,32 @@ private struct CountdownCard: View {
                 Spacer()
                 Text(remainingText(until: entry.expiry, now: now))
                     .font(.title3.weight(.bold).monospacedDigit())
-                    .foregroundStyle(remainingColor(until: entry.expiry, now: now))
+                    .foregroundColor(remainingColor(until: entry.expiry, now: now))
             }
             if let expiry = entry.expiry {
-                Text("Expires \(expiry.formatted(date: .abbreviated, time: .shortened))")
+                Text("Expires \(formatDateShortTime(expiry))")
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
         }
     }
 
     private func remainingText(until expiry: Date?, now: Date) -> String {
-        guard let expiry else { return "—" }
+        guard let expiry = expiry else { return "—" }
         let seconds = Int(expiry.timeIntervalSince(now))
-        if seconds <= 0 { return String(localized: "Expired") }
+        if seconds <= 0 { return L("Expired") }
         let days = seconds / 86400
         let hours = (seconds % 86400) / 3600
         let minutes = (seconds % 3600) / 60
         let secs = seconds % 60
         if days > 0 {
-            return String(format: "%d%@ %02d:%02d:%02d", days, String(localized: "d"), hours, minutes, secs)
+            return String(format: "%d%@ %02d:%02d:%02d", days, L("d"), hours, minutes, secs)
         }
         return String(format: "%02d:%02d:%02d", hours, minutes, secs)
     }
 
     private func remainingColor(until expiry: Date?, now: Date) -> Color {
-        guard let expiry else { return .secondary }
+        guard let expiry = expiry else { return .secondary }
         let seconds = expiry.timeIntervalSince(now)
         if seconds <= 0 { return .red }
         if seconds < 7 * 86400 { return .orange }
@@ -263,21 +280,21 @@ private struct DelayedOTAEntryRow: View {
                 if entry.isLatest {
                     Text("Latest available")
                         .font(.caption)
-                        .foregroundStyle(.green)
+                        .foregroundColor(.green)
                 } else if let expiry = entry.expiry {
-                    Text("Expires \(expiry.formatted(date: .abbreviated, time: .shortened))")
+                    Text("Expires \(formatDateShortTime(expiry))")
                         .font(.caption)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 if entry.alternate {
                     Text("Alternate · iOS/iPadOS 14.5+ required")
                         .font(.caption2)
-                        .foregroundStyle(.orange)
+                        .foregroundColor(.orange)
                 }
                 if entry.mdmUnavailable {
                     Text("Not available with MDM")
                         .font(.caption2)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
             }
 
@@ -289,7 +306,6 @@ private struct DelayedOTAEntryRow: View {
                 } label: {
                     if busy {
                         ProgressView()
-                            .controlSize(.small)
                     } else {
                         Image(systemName: "arrow.down.circle")
                             .font(.title3)
@@ -311,23 +327,28 @@ private struct DelayedOTAEntryRow: View {
         .sheet(item: $profileURL) { item in
             ShareSheet(items: [item.url])
         }
-        .alert("Download Profile", isPresented: Binding(
+        .alert(isPresented: Binding(
             get: { profileError != nil },
             set: { if !$0 { profileError = nil } }
         )) {
-            Button("OK", role: .cancel) { profileError = nil }
-        } message: {
-            Text(profileError ?? "")
+            Alert(title: Text("Download Profile"),
+                  message: Text(profileError ?? ""),
+                  dismissButton: .default(Text("OK")) { profileError = nil })
         }
     }
 
     private func download() {
         busy = true
-        Task {
-            do {
-                let url = try await store.makeProfile(for: entry)
-                try ProfileInstaller.shared.install(profileAt: url)
-            } catch {
+        store.makeProfile(for: entry) { result in
+            switch result {
+            case .success(let url):
+                do {
+                    try ProfileInstaller.shared.install(profileAt: url)
+                } catch {
+                    profileError = describeError(error)
+                    print("profile failed for \(entry.title): \(describeError(error))")
+                }
+            case .failure(let error):
                 profileError = describeError(error)
                 print("profile failed for \(entry.title): \(describeError(error))")
             }
@@ -337,10 +358,11 @@ private struct DelayedOTAEntryRow: View {
 
     private func share() {
         busy = true
-        Task {
-            do {
-                profileURL = ShareItem(url: try await store.makeProfile(for: entry))
-            } catch {
+        store.makeProfile(for: entry) { result in
+            switch result {
+            case .success(let url):
+                profileURL = ShareItem(url: url)
+            case .failure(let error):
                 profileError = describeError(error)
                 print("profile failed for \(entry.title): \(describeError(error))")
             }
@@ -362,14 +384,14 @@ private struct OldVersionsView: View {
                     HStack(spacing: 10) {
                         ProgressView()
                         Text("Loading delayed OTA resources…")
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                     .frame(maxWidth: .infinity)
                     .padding(.vertical, 24)
                 } else if store.oldCategories.isEmpty {
-                    Text(store.errorMessage ?? String(localized: "No old version resources yet. Pull to refresh."))
+                    Text(store.errorMessage ?? L("No old version resources yet. Pull to refresh."))
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(16)
                         .glassCard(cornerRadius: 18)
@@ -393,11 +415,11 @@ private struct OldVersionsView: View {
                             HStack {
                                 Text(category.localizedTitle)
                                     .font(.subheadline.weight(.semibold))
-                                    .foregroundStyle(.primary)
+                                    .foregroundColor(.primary)
                                 Spacer()
                                 Text("\(category.entries.count)")
                                     .font(.caption)
-                                    .foregroundStyle(.secondary)
+                                    .foregroundColor(.secondary)
                             }
                         }
                         .padding(14)
@@ -407,10 +429,20 @@ private struct OldVersionsView: View {
             }
             .padding(16)
         }
-        .background { GlassBackdrop() }
+        .background(GlassBackdrop())
         .navigationTitle("Old Versions")
         .navigationBarTitleDisplayMode(.inline)
-        .refreshable { await store.load(force: true) }
+        .toolbar {
+            ToolbarItem(placement: .navigationBarTrailing) {
+                Button {
+                    store.load(force: true)
+                } label: {
+                    Image(systemName: "arrow.clockwise")
+                }
+                .glassButtonStyle()
+                .accessibilityLabel("Refresh")
+            }
+        }
     }
 }
 
@@ -435,10 +467,10 @@ private struct AboutView: View {
                         .font(.title2.weight(.semibold))
                     Text(version)
                         .font(.subheadline)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                     Text("Supervised Mode switch and delayed OTA resources. All other upstream features were removed in this build.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                         .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
@@ -454,14 +486,14 @@ private struct AboutView: View {
                         VStack(alignment: .leading, spacing: 2) {
                             Text("Telegram TrollStore Channel")
                                 .font(.subheadline.weight(.semibold))
-                                .foregroundStyle(.primary)
+                                .foregroundColor(.primary)
                             Text("t.me/iOS_TrollStore")
                                 .font(.caption)
-                                .foregroundStyle(.secondary)
+                                .foregroundColor(.secondary)
                         }
                         Spacer()
                         Image(systemName: "arrow.up.right.square")
-                            .foregroundStyle(.secondary)
+                            .foregroundColor(.secondary)
                     }
                     .padding(14)
                     .glassCard(cornerRadius: 18)
@@ -472,10 +504,10 @@ private struct AboutView: View {
                         .font(.headline)
                     Text("Turn on Supervised Mode on the Home tab, quit the Settings app to apply, then download a delayed OTA profile for your target version and install it from Settings. Delayed OTA profiles do not work on iOS 27 and above.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                     Text("Don't enable Supervised Mode on a device that is already managed by MDM. Back up your device first.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -492,7 +524,7 @@ private struct AboutView: View {
                     Divider()
                     Text("Licensed under GPL-3.0, the same license as upstream Regitela.")
                         .font(.footnote)
-                        .foregroundStyle(.secondary)
+                        .foregroundColor(.secondary)
                 }
                 .padding(16)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -500,7 +532,7 @@ private struct AboutView: View {
             }
             .padding(16)
         }
-        .background { GlassBackdrop() }
+        .background(GlassBackdrop())
         .navigationTitle("About")
         .navigationBarTitleDisplayMode(.inline)
     }
@@ -513,10 +545,10 @@ private struct AboutView: View {
                     .font(.subheadline.weight(.medium))
                 Text(author)
                     .font(.caption)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
             }
             Spacer()
-            if let url, let link = URL(string: url) {
+            if let url = url, let link = URL(string: url) {
                 Link(destination: link) {
                     Image(systemName: "arrow.up.right.square")
                 }

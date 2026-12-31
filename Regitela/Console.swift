@@ -23,9 +23,9 @@ final class Console: ObservableObject {
             let data = handle.availableData
             guard !data.isEmpty else { return }
 
-            if let self {
+            if let strongSelf = self {
                 data.withUnsafeBytes { rawBuffer in
-                    _ = write(self.originalOut, rawBuffer.baseAddress, data.count)
+                    _ = write(strongSelf.originalOut, rawBuffer.baseAddress, data.count)
                 }
             }
 
@@ -59,7 +59,7 @@ final class Console: ObservableObject {
 
         let header = """
         Delayed OTA log
-        Exported: \(Date().formatted(date: .abbreviated, time: .standard))
+        Exported: \(formatDateStandardTime(Date()))
         System: \(ProcessInfo.processInfo.operatingSystemVersionString)
 
         """

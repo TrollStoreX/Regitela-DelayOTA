@@ -7,7 +7,6 @@ import UIKit
 /// shows the "download configuration profile" prompt and then guides
 /// the user to Settings to finish installing. To do that without a
 /// remote server, serve the generated profile once over localhost.
-@MainActor
 final class ProfileInstaller {
     static let shared = ProfileInstaller()
 
@@ -21,7 +20,7 @@ final class ProfileInstaller {
         profileData = try Data(contentsOf: url)
         // Keep serving briefly after Safari comes to the foreground.
         backgroundTask = UIApplication.shared.beginBackgroundTask(withName: "ProfileInstaller") { [weak self] in
-            Task { @MainActor in self?.stop() }
+            DispatchQueue.main.async { self?.stop() }
         }
         fileName = url.lastPathComponent
         stop()
@@ -29,13 +28,13 @@ final class ProfileInstaller {
         let listener = try NWListener(using: .tcp)
         self.listener = listener
         listener.newConnectionHandler = { [weak self] connection in
-            Task { @MainActor in
+            DispatchQueue.main.async {
                 self?.handle(connection)
             }
         }
         listener.stateUpdateHandler = { [weak self] state in
-            Task { @MainActor in
-                guard let self else { return }
+            DispatchQueue.main.async {
+                guard let self = self else { return }
                 switch state {
                 case .ready:
                     guard let port = listener.port else { return }
@@ -57,7 +56,7 @@ final class ProfileInstaller {
     private func handle(_ connection: NWConnection) {
         connection.start(queue: .main)
         connection.receive(minimumIncompleteLength: 1, maximumLength: 65536) { [weak self] _, _, _, _ in
-            guard let self else {
+            guard let self = self else {
                 connection.cancel()
                 return
             }
@@ -83,7 +82,7 @@ final class ProfileInstaller {
     private func scheduleStop() {
         stopWorkItem?.cancel()
         let work = DispatchWorkItem { [weak self] in
-            Task { @MainActor in self?.stop() }
+            self?.stop()
         }
         stopWorkItem = work
         DispatchQueue.main.asyncAfter(deadline: .now() + 180, execute: work)

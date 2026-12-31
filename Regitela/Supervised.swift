@@ -9,14 +9,14 @@ private let supervisedPlist = ContainerPlist(
 private let supervisedKey = "IsSupervised"
 
 private enum SupervisedService {
-    nonisolated static func read() throws -> Bool {
+    static func read() throws -> Bool {
         try supervisedPlist.withAccess {
             let (dict, _) = try supervisedPlist.read()
             return (dict[supervisedKey] as? Bool) ?? false
         }
     }
 
-    nonisolated static func write(_ enabled: Bool) throws {
+    static func write(_ enabled: Bool) throws {
         try supervisedPlist.withAccess {
             var (dict, format) = try supervisedPlist.read()
             if enabled {
@@ -35,10 +35,10 @@ private enum SupervisedService {
         // Read back so the switch only reports the state that actually stuck.
         let actual = try read()
         guard actual == enabled else {
-            let expectedText = enabled ? String(localized: "ON") : String(localized: "OFF")
-            let actualText = actual ? String(localized: "ON") : String(localized: "OFF")
+            let expectedText = enabled ? L("ON") : L("OFF")
+            let actualText = actual ? L("ON") : L("OFF")
             throw NSError(domain: "Regitela", code: 2, userInfo: [
-                NSLocalizedDescriptionKey: String(localized: "Read-back mismatch: expected \(expectedText), got \(actualText).")
+                NSLocalizedDescriptionKey: String(format: L("Read-back mismatch: expected %@, got %@."), expectedText, actualText)
             ])
         }
     }
@@ -66,10 +66,9 @@ struct SupervisedCard: View {
             HStack(spacing: 8) {
                 Text(modeText)
                     .font(.subheadline)
-                    .foregroundStyle(.secondary)
+                    .foregroundColor(.secondary)
                 if busy {
                     ProgressView()
-                        .controlSize(.small)
                 }
                 Spacer()
                 Button {
@@ -83,18 +82,17 @@ struct SupervisedCard: View {
 
             Text("Don't use this if the device is already managed by MDM. A setup screen may appear after the next respring or reboot. Quit the Settings app to apply.")
                 .font(.footnote)
-                .foregroundStyle(.secondary)
+                .foregroundColor(.secondary)
 
-            if let status {
+            if let status = status {
                 Text(status)
                     .font(.footnote)
-                    .foregroundStyle(failed ? .red : .secondary)
-                    .textSelection(.enabled)
+                    .foregroundColor(failed ? .red : .secondary)
             }
         }
         .padding(16)
         .glassCard()
-        .task { refresh() }
+        .onAppear { refresh() }
     }
 
     private var modeText: LocalizedStringKey {
@@ -114,48 +112,52 @@ struct SupervisedCard: View {
     private func refresh() {
         guard !busy else { return }
         busy = true
-        Task {
-            do {
-                let enabled = try await Task.detached(priority: .userInitiated) {
-                    try SupervisedService.read()
-                }.value
-                mode = enabled ? .on : .off
-                status = nil
-                failed = false
-                print("supervised: state is \(enabled ? "ON" : "OFF")")
-            } catch {
-                mode = .unknown
-                report(String(localized: "Failed to read: \(describeError(error))"), failed: true)
+        DispatchQueue.global(qos: .userInitiated).async {
+            let result = Result { try SupervisedService.read() }
+            DispatchQueue.main.async {
+                switch result {
+                case .success(let enabled):
+                    mode = enabled ? .on : .off
+                    status = nil
+                    failed = false
+                    print("supervised: state is \(enabled ? "ON" : "OFF")")
+                case .failure(let error):
+                    mode = .unknown
+                    report(String(format: L("Failed to read: %@"), describeError(error)), failed: true)
+                }
+                busy = false
             }
-            busy = false
         }
     }
 
     private func apply(_ enabled: Bool) {
         guard !busy, mode != .unknown else { return }
         busy = true
-        Task {
-            do {
-                try await Task.detached(priority: .userInitiated) {
-                    try SupervisedService.write(enabled)
-                }.value
-                mode = enabled ? .on : .off
-                report(enabled
-                       ? String(localized: "Set to ON. Quit the Settings app to apply.")
-                       : String(localized: "Set to OFF. Quit the Settings app to apply."),
-                       failed: false)
-            } catch {
-                report(String(localized: "Failed to write: \(error.localizedDescription)"), failed: true)
-                // Re-read so the switch falls back to the real state.
-                if let actual = try? await Task.detached(priority: .userInitiated, operation: {
-                    try SupervisedService.read()
-                }).value {
-                    mode = actual ? .on : .off
-                } else {
-                    mode = .unknown
-                }
+        DispatchQueue.global(qos: .userInitiated).async {
+            let result = Result { try SupervisedService.write(enabled) }
+            // On failure re-read so the switch falls back to the real state.
+            var actual: Bool?
+            if case .failure = result {
+                actual = try? SupervisedService.read()
             }
-            busy = false
+            DispatchQueue.main.async {
+                switch result {
+                case .success:
+                    mode = enabled ? .on : .off
+                    report(enabled
+                           ? L("Set to ON. Quit the Settings app to apply.")
+                           : L("Set to OFF. Quit the Settings app to apply."),
+                           failed: false)
+                case .failure(let error):
+                    report(String(format: L("Failed to write: %@"), error.localizedDescription), failed: true)
+                    if let actual = actual {
+                        mode = actual ? .on : .off
+                    } else {
+                        mode = .unknown
+                    }
+                }
+                busy = false
+            }
         }
     }
 }

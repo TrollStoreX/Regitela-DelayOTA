@@ -15,7 +15,7 @@ struct DelayedOTAEntry: Identifiable, Hashable {
     var id: String { "\(categoryTitle)|\(platform)|\(version)|\(build ?? "")|\(alternate)" }
 
     var title: String {
-        if let build, !build.isEmpty {
+        if let build = build, !build.isEmpty {
             return "\(platform) \(version) (\(build))"
         }
         return "\(platform) \(version)"
@@ -33,7 +33,7 @@ struct DelayedOTACategory: Identifiable, Hashable {
     var localizedTitle: String {
         // Category titles come from the data source; translations for
         // the known titles live in Localizable.xcstrings.
-        String(localized: String.LocalizationValue(title))
+        L(title)
     }
 }
 
@@ -57,7 +57,6 @@ enum DelayedOTAError: LocalizedError {
     }
 }
 
-@MainActor
 final class DelayedOTAStore: ObservableObject {
     @Published private(set) var categories: [DelayedOTACategory] = []
     @Published private(set) var lastUpdatedText: String?
@@ -91,78 +90,102 @@ final class DelayedOTAStore: ObservableObject {
         }
     }
 
-    func load(force: Bool = false) async {
-        if isLoading { return }
-        if hasLoaded && !force { return }
+    /// Loads resources; completion is called on the main queue.
+    func load(force: Bool = false, completion: (() -> Void)? = nil) {
+        if isLoading { completion?(); return }
+        if hasLoaded && !force { completion?(); return }
         isLoading = true
-        defer { isLoading = false }
 
-        do {
-            var request = URLRequest(url: Self.sourceURL)
-            request.cachePolicy = .reloadIgnoringLocalCacheData
-            request.timeoutInterval = 20
-            request.setValue("DelayedOTA/1.3.0", forHTTPHeaderField: "User-Agent")
+        var request = URLRequest(url: Self.sourceURL)
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.timeoutInterval = 20
+        request.setValue("DelayedOTA/1.3.0", forHTTPHeaderField: "User-Agent")
 
-            let (data, response) = try await URLSession.shared.data(for: request)
-            if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-                throw DelayedOTAError.badResponse(http.statusCode)
+        URLSession.shared.dataTask(with: request) { [weak self] data, response, error in
+            DispatchQueue.main.async {
+                guard let self = self else { completion?(); return }
+                defer {
+                    self.isLoading = false
+                    completion?()
+                }
+                do {
+                    if let error = error { throw error }
+                    if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+                        throw DelayedOTAError.badResponse(http.statusCode)
+                    }
+                    guard let data = data else { throw DelayedOTAError.parseFailed }
+                    let parsed = try DelayedOTAParser.parse(data)
+                    self.categories = parsed.categories
+                    self.lastUpdatedText = parsed.lastUpdated
+                    self.errorMessage = nil
+                    self.hasLoaded = true
+                    print("delayed OTA: loaded \(self.categories.count) categories, \(self.categories.reduce(0) { $0 + $1.entries.count }) entries")
+                    if let lastUpdatedText = self.lastUpdatedText {
+                        print("delayed OTA: last updated \(lastUpdatedText)")
+                    }
+                } catch {
+                    print("delayed OTA load failed: \(describeError(error))")
+                    if self.categories.isEmpty {
+                        // Bundled snapshot so the countdown still works offline.
+                        self.categories = DelayedOTASnapshot.categories
+                        self.lastUpdatedText = DelayedOTASnapshot.lastUpdated
+                    }
+                    self.errorMessage = describeError(error)
+                    self.hasLoaded = true
+                }
             }
-            let parsed = try DelayedOTAParser.parse(data)
-            categories = parsed.categories
-            lastUpdatedText = parsed.lastUpdated
-            errorMessage = nil
-            hasLoaded = true
-            print("delayed OTA: loaded \(categories.count) categories, \(categories.reduce(0) { $0 + $1.entries.count }) entries")
-            if let lastUpdatedText {
-                print("delayed OTA: last updated \(lastUpdatedText)")
-            }
-        } catch {
-            print("delayed OTA load failed: \(describeError(error))")
-            if categories.isEmpty {
-                // Bundled snapshot so the countdown still works offline.
-                categories = DelayedOTASnapshot.categories
-                lastUpdatedText = DelayedOTASnapshot.lastUpdated
-            }
-            errorMessage = describeError(error)
-            hasLoaded = true
-        }
+        }.resume()
     }
 
     /// Builds the .mobileconfig for an entry and returns a shareable file URL.
     /// Same as the website: fetch its template and replace {DELAYPERIOD}
     /// with the row's delay in days. Falls back to a local template with the
     /// same restrictions payload if the template can't be fetched.
-    func makeProfile(for entry: DelayedOTAEntry) async throws -> URL {
-        guard let expiry = entry.expiry else { throw DelayedOTAError.noExpiry }
-        guard expiry.timeIntervalSinceNow > 0 else { throw DelayedOTAError.expired }
-        let delay = entry.delayDays ?? min(90, max(1, Int(ceil(90 - expiry.timeIntervalSinceNow / 86400))))
+    func makeProfile(for entry: DelayedOTAEntry,
+                     completion: @escaping (Result<URL, Error>) -> Void) {
+        guard let expiry = entry.expiry else {
+            completion(.failure(DelayedOTAError.noExpiry)); return
+        }
+        guard expiry.timeIntervalSinceNow > 0 else {
+            completion(.failure(DelayedOTAError.expired)); return
+        }
+        let delay = entry.delayDays ?? Swift.min(90, Swift.max(1, Int(ceil(90 - expiry.timeIntervalSinceNow / 86400))))
         print("delayed OTA profile: \(entry.title), delay \(delay) days, expires \(expiry)")
 
-        let text: String
-        do {
-            var request = URLRequest(url: Self.templateURL)
-            request.cachePolicy = .reloadIgnoringLocalCacheData
-            request.timeoutInterval = 20
-            let (data, response) = try await URLSession.shared.data(for: request)
-            if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
-                throw DelayedOTAError.badResponse(http.statusCode)
+        var request = URLRequest(url: Self.templateURL)
+        request.cachePolicy = .reloadIgnoringLocalCacheData
+        request.timeoutInterval = 20
+        URLSession.shared.dataTask(with: request) { data, response, error in
+            let text: String
+            do {
+                if let error = error { throw error }
+                if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+                    throw DelayedOTAError.badResponse(http.statusCode)
+                }
+                guard let data = data,
+                      let template = String(data: data, encoding: .utf8),
+                      template.contains("{DELAYPERIOD}") else {
+                    throw DelayedOTAError.parseFailed
+                }
+                text = template.replacingOccurrences(of: "{DELAYPERIOD}", with: String(delay))
+                print("delayed OTA profile: used upstream template")
+            } catch {
+                print("delayed OTA template fetch failed, using local template: \(describeError(error))")
+                text = Self.localTemplate(delay: delay, entry: entry, expiry: expiry)
             }
-            guard let template = String(data: data, encoding: .utf8),
-                  template.contains("{DELAYPERIOD}") else {
-                throw DelayedOTAError.parseFailed
-            }
-            text = template.replacingOccurrences(of: "{DELAYPERIOD}", with: String(delay))
-            print("delayed OTA profile: used upstream template")
-        } catch {
-            print("delayed OTA template fetch failed, using local template: \(describeError(error))")
-            text = Self.localTemplate(delay: delay, entry: entry, expiry: expiry)
-        }
 
-        let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
-        let name = "DelayedOTA-\(entry.platform)-\(entry.version)-\(delay)days.mobileconfig"
-        let url = documents.appendingPathComponent(name)
-        try text.write(to: url, atomically: true, encoding: .utf8)
-        return url
+            DispatchQueue.main.async {
+                do {
+                    let documents = FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0]
+                    let name = "DelayedOTA-\(entry.platform)-\(entry.version)-\(delay)days.mobileconfig"
+                    let url = documents.appendingPathComponent(name)
+                    try text.write(to: url, atomically: true, encoding: .utf8)
+                    completion(.success(url))
+                } catch {
+                    completion(.failure(error))
+                }
+            }
+        }.resume()
     }
 
     private static func localTemplate(delay: Int, entry: DelayedOTAEntry, expiry: Date) -> String {
@@ -237,8 +260,7 @@ private enum DelayedOTAParser {
         } else if let stamp = root["_date"] as? NSNumber {
             let seconds = stamp.doubleValue > 10_000_000_000
                 ? stamp.doubleValue / 1000 : stamp.doubleValue
-            lastUpdated = Date(timeIntervalSince1970: seconds)
-                .formatted(date: .abbreviated, time: .standard)
+            lastUpdated = formatDateStandardTime(Date(timeIntervalSince1970: seconds))
         }
 
         let titles = root.keys
