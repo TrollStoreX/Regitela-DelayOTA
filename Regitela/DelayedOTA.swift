@@ -1,5 +1,6 @@
 import Foundation
 import Combine
+import UIKit
 
 struct DelayedOTAEntry: Identifiable, Hashable {
     let categoryTitle: String
@@ -21,7 +22,40 @@ struct DelayedOTAEntry: Identifiable, Hashable {
         return "\(platform) \(version)"
     }
 
-    var canDownload: Bool { !isLatest && expiry != nil }
+    var canDownload: Bool { downloadUnavailableReason == nil && expiry != nil }
+
+    /// Why this row must not be downloaded on this device, if any.
+    /// The other platform's rows stay visible but are not downloadable.
+    var downloadUnavailableReason: String? {
+        if isLatest { return nil }
+        let devicePlatform = UIDevice.current.userInterfaceIdiom == .pad ? "iPadOS" : "iOS"
+        if platform != devicePlatform {
+            return String(format: L("Download on %@"), platform == "iPadOS" ? "iPad" : "iPhone")
+        }
+        let system = ProcessInfo.processInfo.operatingSystemVersion
+        if alternate && (system.majorVersion < 14 || (system.majorVersion == 14 && system.minorVersion < 5)) {
+            return L("Alternate requires iOS/iPadOS 14.5+")
+        }
+        let current = "\(system.majorVersion).\(system.minorVersion).\(system.patchVersion)"
+        if Self.compareVersions(version, current) <= 0 {
+            return L("Not higher than current version")
+        }
+        guard let delayDays = delayDays, delayDays >= 1 else {
+            return L("No delay data (offline snapshot)")
+        }
+        return nil
+    }
+
+    static func compareVersions(_ a: String, _ b: String) -> Int {
+        let av = a.split(separator: ".").map { Int($0) ?? 0 }
+        let bv = b.split(separator: ".").map { Int($0) ?? 0 }
+        for i in 0..<Swift.max(av.count, bv.count) {
+            let x = i < av.count ? av[i] : 0
+            let y = i < bv.count ? bv[i] : 0
+            if x != y { return x < y ? -1 : 1 }
+        }
+        return 0
+    }
 }
 
 struct DelayedOTACategory: Identifiable, Hashable {
@@ -42,6 +76,8 @@ enum DelayedOTAError: LocalizedError {
     case parseFailed
     case expired
     case noExpiry
+    case invalidDelay
+    case blocked(String)
 
     var errorDescription: String? {
         switch self {
@@ -53,6 +89,10 @@ enum DelayedOTAError: LocalizedError {
             return "This delayed OTA window has expired."
         case .noExpiry:
             return "No expiration date is available for this version."
+        case .invalidDelay:
+            return L("No valid delay for this version. Refresh and try again.")
+        case .blocked(let reason):
+            return reason
         }
     }
 }
@@ -62,6 +102,7 @@ final class DelayedOTAStore: ObservableObject {
     @Published private(set) var lastUpdatedText: String?
     @Published private(set) var isLoading = false
     @Published private(set) var errorMessage: String?
+    @Published private(set) var isUsingSnapshot = false
 
     private var hasLoaded = false
     private static let sourceURL = URL(string: "https://dhinakg.github.io/check-pallas/minified-v3.json")!
@@ -73,21 +114,29 @@ final class DelayedOTAStore: ObservableObject {
     ]
 
     var homeCategories: [DelayedOTACategory] {
-        Self.homeTitles.compactMap { title in
+        // This device's platform first; the other stays visible below.
+        let titles = UIDevice.current.userInterfaceIdiom == .pad
+            ? Array(Self.homeTitles.reversed()) : Self.homeTitles
+        return titles.compactMap { title in
             categories.first { $0.title == title }
         }
     }
 
     var oldCategories: [DelayedOTACategory] {
-        categories.filter { !Self.homeTitles.contains($0.title) }
+        categories.filter {
+            !Self.homeTitles.contains($0.title)
+                && !$0.title.hasPrefix("tvOS")
+                && !$0.title.hasPrefix("macOS")
+        }
     }
 
-    /// iOS 27.0.1 first, then the iOS 26.7.1 alternate, from the iOS table.
+    /// iOS 27.0.1 first, then the iOS 26.7.1 alternate, from the iOS
+    /// table. Expired entries disappear instead of counting down.
     var countdownEntries: [DelayedOTAEntry] {
-        let source = homeCategories.first?.entries ?? []
+        let source = categories.first { $0.title == Self.homeTitles[0] }?.entries ?? []
         return ["27.0.1", "26.7.1"].compactMap { version in
             source.first { $0.platform == "iOS" && $0.version == version }
-        }
+        }.filter { ($0.expiry?.timeIntervalSinceNow ?? 0) > 0 }
     }
 
     /// Loads resources; completion is called on the main queue.
@@ -118,6 +167,7 @@ final class DelayedOTAStore: ObservableObject {
                     self.categories = parsed.categories
                     self.lastUpdatedText = parsed.lastUpdated
                     self.errorMessage = nil
+                    self.isUsingSnapshot = false
                     self.hasLoaded = true
                     print("delayed OTA: loaded \(self.categories.count) categories, \(self.categories.reduce(0) { $0 + $1.entries.count }) entries")
                     if let lastUpdatedText = self.lastUpdatedText {
@@ -129,6 +179,7 @@ final class DelayedOTAStore: ObservableObject {
                         // Bundled snapshot so the countdown still works offline.
                         self.categories = DelayedOTASnapshot.categories
                         self.lastUpdatedText = DelayedOTASnapshot.lastUpdated
+                        self.isUsingSnapshot = true
                     }
                     self.errorMessage = describeError(error)
                     self.hasLoaded = true
@@ -149,7 +200,12 @@ final class DelayedOTAStore: ObservableObject {
         guard expiry.timeIntervalSinceNow > 0 else {
             completion(.failure(DelayedOTAError.expired)); return
         }
-        let delay = entry.delayDays ?? Swift.min(90, Swift.max(1, Int(ceil(90 - expiry.timeIntervalSinceNow / 86400))))
+        if let reason = entry.downloadUnavailableReason {
+            completion(.failure(DelayedOTAError.blocked(reason))); return
+        }
+        guard let delay = entry.delayDays, delay >= 1 else {
+            completion(.failure(DelayedOTAError.invalidDelay)); return
+        }
         print("delayed OTA profile: \(entry.title), delay \(delay) days, expires \(expiry)")
 
         var request = URLRequest(url: Self.templateURL)

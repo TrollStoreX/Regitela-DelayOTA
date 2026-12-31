@@ -6194,6 +6194,262 @@
           }
         }
       }
+    },
+    "Download on %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download on %@"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请在 %@ 上下载"
+          }
+        }
+      }
+    },
+    "Not supported on iOS 27 and above": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not supported on iOS 27 and above"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 及以上不支持"
+          }
+        }
+      }
+    },
+    "Alternate requires iOS/iPadOS 14.5+": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternate requires iOS/iPadOS 14.5+"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternate 需要 iOS/iPadOS 14.5+"
+          }
+        }
+      }
+    },
+    "Not higher than current version": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not higher than current version"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不高于当前版本"
+          }
+        }
+      }
+    },
+    "No delay data (offline snapshot)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No delay data (offline snapshot)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无延迟数据（离线快照）"
+          }
+        }
+      }
+    },
+    "No valid delay for this version. Refresh and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No valid delay for this version. Refresh and try again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本无有效延迟天数，请刷新后重试。"
+          }
+        }
+      }
+    },
+    "Offline snapshot data. Dates may be outdated; rows without delay data can't be downloaded.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline snapshot data. Dates may be outdated; rows without delay data can't be downloaded."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "离线快照数据，日期可能已过期；无延迟数据的版本不能下载。"
+          }
+        }
+      }
+    },
+    "Turn off automatic updates, delete any beta profile and turn Beta Updates off.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn off automatic updates, delete any beta profile and turn Beta Updates off."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "关闭自动更新，删除 Beta 描述文件并关闭 Beta 更新。"
+          }
+        }
+      }
+    },
+    "Install the matching Delayed OTA profile below on the day you want to update, then check for updates in Settings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install the matching Delayed OTA profile below on the day you want to update, then check for updates in Settings."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在准备升级当天安装下方对应的延迟 OTA 描述文件，然后到设置里检查更新。"
+          }
+        }
+      }
+    },
+    "Only install the update if Settings shows exactly the target version. If it shows a higher version, don't install it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Only install the update if Settings shows exactly the target version. If it shows a higher version, don't install it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有设置里显示的正是目标版本才安装；如果显示更高版本，不要安装。"
+          }
+        }
+      }
+    },
+    "After updating, remove the Delayed OTA profile and turn Supervised Mode off.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After updating, remove the Delayed OTA profile and turn Supervised Mode off."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "升级完成后，删除延迟 OTA 描述文件并关闭监督模式。"
+          }
+        }
+      }
+    },
+    "remaining": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "remaining"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩余"
+          }
+        }
+      }
+    },
+    "Set to ON. Restart the device, then install the profile.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set to ON. Restart the device, then install the profile."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已开启。请重启设备，然后再安装描述文件。"
+          }
+        }
+      }
+    },
+    "Set to OFF. Restart the device to apply.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Set to OFF. Restart the device to apply."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已关闭。请重启设备生效。"
+          }
+        }
+      }
+    },
+    "Don't use this if the device is already managed by MDM. A setup screen may appear after the next respring or reboot. Restart the device to apply.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't use this if the device is already managed by MDM. A setup screen may appear after the next respring or reboot. Restart the device to apply."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果设备已被 MDM 管理，请不要使用。下次注销或重启后可能出现设置屏幕。重启设备后生效。"
+          }
+        }
+      }
+    },
+    "Turn on Supervised Mode on the Home tab, restart the device, then download a delayed OTA profile for your target version and install it from Settings. Delayed OTA profiles do not work on iOS 27 and above.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on Supervised Mode on the Home tab, restart the device, then download a delayed OTA profile for your target version and install it from Settings. Delayed OTA profiles do not work on iOS 27 and above."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在主页开启监督模式，重启设备，然后下载目标版本的延迟 OTA 描述文件并在设置中安装。延迟 OTA 描述文件在 iOS 27 及以上无效。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

@@ -21,8 +21,17 @@ private enum SupervisedService {
             var (dict, format) = try supervisedPlist.read()
             if enabled {
                 dict[supervisedKey] = true
+                // Complete the supervision record: some devices show the
+                // supervised banner from IsSupervised alone but ignore
+                // supervised-only restrictions (the OTA delay becomes
+                // 0 days) when the organization name is missing.
+                dict["OrganizationName"] = "Telegram 巨魔商店"
+                dict["ConfigurationWasApplied"] = true
             } else {
                 dict.removeValue(forKey: supervisedKey)
+                if dict["OrganizationName"] as? String == "Telegram 巨魔商店" {
+                    dict.removeValue(forKey: "OrganizationName")
+                }
             }
             do {
                 try supervisedPlist.write(dict, format: format)
@@ -80,7 +89,7 @@ struct SupervisedCard: View {
                 .disabled(busy)
             }
 
-            Text("Don't use this if the device is already managed by MDM. A setup screen may appear after the next respring or reboot. Quit the Settings app to apply.")
+            Text("Don't use this if the device is already managed by MDM. A setup screen may appear after the next respring or reboot. Restart the device to apply.")
                 .font(.footnote)
                 .foregroundColor(.secondary)
 
@@ -145,8 +154,8 @@ struct SupervisedCard: View {
                 case .success:
                     mode = enabled ? .on : .off
                     report(enabled
-                           ? L("Set to ON. Quit the Settings app to apply.")
-                           : L("Set to OFF. Quit the Settings app to apply."),
+                           ? L("Set to ON. Restart the device, then install the profile.")
+                           : L("Set to OFF. Restart the device to apply."),
                            failed: false)
                 case .failure(let error):
                     report(String(format: L("Failed to write: %@"), error.localizedDescription), failed: true)

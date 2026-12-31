@@ -95,6 +95,18 @@ private struct HomeView: View {
                     .padding(16)
                     .glassCard(cornerRadius: 18)
                 } else {
+                    if store.isUsingSnapshot {
+                        Label {
+                            Text(L("Offline snapshot data. Dates may be outdated; rows without delay data can't be downloaded."))
+                                .font(.footnote)
+                        } icon: {
+                            Image(systemName: "wifi.slash")
+                                .foregroundColor(.orange)
+                        }
+                        .padding(14)
+                        .frame(maxWidth: .infinity, alignment: .leading)
+                        .glassCard(cornerRadius: 18)
+                    }
                     ForEach(store.homeCategories) { category in
                         DelayedOTACategorySection(category: category, store: store)
                     }
@@ -199,8 +211,11 @@ private struct OTAGuideSteps: View {
             L("Delete the \"tvo26 update-block profile\" in Settings > General > VPN & Device Management."),
             L("If you ever used the Zhao Nan permanent update block, cancel it first with the switch in this app."),
             L("Turn on Supervised Mode below, restart the device, then check the top of Settings shows it is supervised."),
-            L("Install the matching Delayed OTA profile below, then check for updates in Settings."),
+            L("Turn off automatic updates, delete any beta profile and turn Beta Updates off."),
+            L("Install the matching Delayed OTA profile below on the day you want to update, then check for updates in Settings."),
+            L("Only install the update if Settings shows exactly the target version. If it shows a higher version, don't install it."),
             L("If the target version doesn't appear, remove the profile, restart the device, and install the profile again."),
+            L("After updating, remove the Delayed OTA profile and turn Supervised Mode off."),
             L("TrollStore 3.0 hasn't announced supported versions yet, update with caution! It is confirmed not to support iOS 27."),
             L("No confirmed jailbreak support for iOS 27 yet either. Stay on the lowest iOS 27 version possible and don't update to the latest."),
         ]
@@ -401,9 +416,25 @@ private struct DelayedOTAEntryRow: View {
                         .font(.caption2)
                         .foregroundColor(.secondary)
                 }
+                if let reason = entry.downloadUnavailableReason {
+                    Text(reason)
+                        .font(.caption2)
+                        .foregroundColor(.orange)
+                }
             }
 
             Spacer()
+
+            if let expiry = entry.expiry, !entry.isLatest {
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(remainingText(until: expiry))
+                        .font(.subheadline.weight(.semibold).monospacedDigit())
+                        .foregroundColor(expiry.timeIntervalSinceNow < 7 * 86400 ? .orange : .secondary)
+                    Text(L("remaining"))
+                        .font(.caption2)
+                        .foregroundColor(.secondary)
+                }
+            }
 
             if entry.canDownload {
                 Button {
@@ -440,6 +471,17 @@ private struct DelayedOTAEntryRow: View {
                   message: Text(profileError ?? ""),
                   dismissButton: .default(Text("OK")) { profileError = nil })
         }
+    }
+
+    private func remainingText(until expiry: Date) -> String {
+        let seconds = Int(expiry.timeIntervalSinceNow)
+        if seconds <= 0 { return L("Expired") }
+        let days = seconds / 86400
+        let hours = (seconds % 86400) / 3600
+        if days > 0 {
+            return String(format: "%d%@ %dh", days, L("d"), hours)
+        }
+        return String(format: "%dh %dm", hours, (seconds % 3600) / 60)
     }
 
     private func download() {
@@ -607,7 +649,7 @@ private struct AboutView: View {
                 VStack(alignment: .leading, spacing: 12) {
                     Text("How to Use")
                         .font(.headline)
-                    Text("Turn on Supervised Mode on the Home tab, quit the Settings app to apply, then download a delayed OTA profile for your target version and install it from Settings. Delayed OTA profiles do not work on iOS 27 and above.")
+                    Text("Turn on Supervised Mode on the Home tab, restart the device, then download a delayed OTA profile for your target version and install it from Settings. Delayed OTA profiles do not work on iOS 27 and above.")
                         .font(.footnote)
                         .foregroundColor(.secondary)
                     Text("Don't enable Supervised Mode on a device that is already managed by MDM. Back up your device first.")
