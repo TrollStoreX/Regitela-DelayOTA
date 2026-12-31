@@ -376,7 +376,7 @@ extension Array where Element == DelayedOTAEntry {
         sorted { a, b in
             let av = a.version.split(separator: ".").map { Int($0) ?? 0 }
             let bv = b.version.split(separator: ".").map { Int($0) ?? 0 }
-            for i in 0..<max(av.count, bv.count) {
+            for i in 0..<Swift.max(av.count, bv.count) {
                 let x = i < av.count ? av[i] : 0
                 let y = i < bv.count ? bv[i] : 0
                 if x != y { return x < y }
