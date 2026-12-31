@@ -46,6 +46,11 @@ private struct HomeView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
+                Text(L("Make TrollStore Great Again!"))
+                    .font(.system(size: 30, weight: .heavy))
+                    .frame(maxWidth: .infinity, alignment: .center)
+                    .multilineTextAlignment(.center)
+
                 CountdownCard(store: store)
 
                 OTAGuideCard()

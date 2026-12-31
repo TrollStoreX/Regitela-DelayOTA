@@ -6184,6 +6184,16 @@
           }
         }
       }
+    },
+    "Make TrollStore Great Again!": {
+      "localizations": {
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "让巨魔再次伟大！"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
