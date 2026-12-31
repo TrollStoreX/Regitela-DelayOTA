@@ -74,8 +74,6 @@ jobs:
           ldid -e "$APP/Regitela"
           ldid -SRegitela/TrollStore.entitlements "$APP/rgtroot"
           ldid -e "$APP/rgtroot"
-          # setuid root so the TrollStore build can chflags schg
-          chmod 6755 "$APP/Regitela"
           rm -rf Payload
           mkdir Payload
           cp -a "$APP" Payload/
