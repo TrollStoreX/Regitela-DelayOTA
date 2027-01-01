@@ -4366,37 +4366,37 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Please try signing the app with its Bundle Identifier changed to the certificate ID when installing. Supervision does not affect device use; it only shows text at the top of Settings. If it cannot be turned off, do not use computer software to turn it off, as compatibility issues may cause data loss on the device!"
+            "value": "Please try signing the app with its Bundle Identifier changed to the certificate ID when installing. Supervision does not affect device use; it only shows text at the top of Settings. If it cannot be turned off, do not use computer software to turn it off, as compatibility issues may cause data loss on the device! Come back to turn it off once TrollStore 3.0 is released."
           }
         },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "请尝试在签名的时候将应用 Bundle Identifier 改为证书 ID 安装。监管不会影响设备使用，仅设置顶部显示文字；如无法关闭，请勿使用电脑软件关闭，可能因适配问题导致设备丢失资料！"
+            "value": "请尝试在签名的时候将应用 Bundle Identifier 改为证书 ID 安装。监管不会影响设备使用，仅设置顶部显示文字；如无法关闭，请勿使用电脑软件关闭，可能因适配问题导致设备丢失资料！后期巨魔 3.0 发布再来关闭。"
           }
         },
         "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "請嘗試在簽名時將應用的 Bundle Identifier 改為憑證 ID 安裝。監管不會影響裝置使用，僅在設定頂部顯示文字；如無法關閉，請勿使用電腦軟體關閉，可能因適配問題導致裝置遺失資料！"
+            "value": "請嘗試在簽名時將應用的 Bundle Identifier 改為憑證 ID 安裝。監管不會影響裝置使用，僅在設定頂部顯示文字；如無法關閉，請勿使用電腦軟體關閉，可能因適配問題導致裝置遺失資料！後期巨魔 3.0 發布再來關閉。"
           }
         },
         "ja": {
           "stringUnit": {
             "state": "translated",
-            "value": "署名時にアプリの Bundle Identifier を証明書 ID に変更してインストールしてみてください。監督モードはデバイスの使用に影響せず、設定の上部に文字を表示するだけです。オフにできない場合は、PC ソフトでオフにしないでください。互換性の問題でデバイスのデータが失われる可能性があります！"
+            "value": "署名時にアプリの Bundle Identifier を証明書 ID に変更してインストールしてみてください。監督モードはデバイスの使用に影響せず、設定の上部に文字を表示するだけです。オフにできない場合は、PC ソフトでオフにしないでください。互換性の問題でデバイスのデータが失われる可能性があります！TrollStore 3.0 のリリース後にまた来てオフにしてください。"
           }
         },
         "ko": {
           "stringUnit": {
             "state": "translated",
-            "value": "서명할 때 앱의 Bundle Identifier를 인증서 ID로 변경하여 설치해 보세요. 감독은 기기 사용에 영향을 주지 않으며 설정 상단에 텍스트만 표시됩니다. 끌 수 없다면 컴퓨터 프로그램으로 끄지 마세요. 호환 문제로 기기의 데이터가 손실될 수 있습니다!"
+            "value": "서명할 때 앱의 Bundle Identifier를 인증서 ID로 변경하여 설치해 보세요. 감독은 기기 사용에 영향을 주지 않으며 설정 상단에 텍스트만 표시됩니다. 끌 수 없다면 컴퓨터 프로그램으로 끄지 마세요. 호환 문제로 기기의 데이터가 손실될 수 있습니다! TrollStore 3.0이 출시되면 다시 와서 끄세요."
           }
         },
         "vi": {
           "stringUnit": {
             "state": "translated",
-            "value": "Hãy thử ký lại ứng dụng với Bundle Identifier đổi thành ID chứng chỉ khi cài đặt. Giám sát không ảnh hưởng đến việc sử dụng thiết bị, chỉ hiển thị chữ ở đầu Cài đặt. Nếu không tắt được, đừng dùng phần mềm máy tính để tắt, có thể gây mất dữ liệu thiết bị do vấn đề tương thích!"
+            "value": "Hãy thử ký lại ứng dụng với Bundle Identifier đổi thành ID chứng chỉ khi cài đặt. Giám sát không ảnh hưởng đến việc sử dụng thiết bị, chỉ hiển thị chữ ở đầu Cài đặt. Nếu không tắt được, đừng dùng phần mềm máy tính để tắt, có thể gây mất dữ liệu thiết bị do vấn đề tương thích! Hãy quay lại tắt sau khi TrollStore 3.0 được phát hành."
           }
         }
       }
