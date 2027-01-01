@@ -70,6 +70,7 @@ struct SupervisedCard: View {
                 Label("Supervised Mode", systemImage: "checkmark.shield")
                     .font(.headline)
             }
+            .toggleStyle(RGTSwitchToggleStyle())
             .disabled(mode == .unknown || busy)
 
             HStack(spacing: 8) {

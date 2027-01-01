@@ -133,6 +133,7 @@ struct UpdateBlockCard: View {
                 Label(L("TrollStore Permanent Update Block (Zhao Nan Method)"), systemImage: "arrow.down.circle")
                     .font(.headline)
             }
+            .toggleStyle(RGTSwitchToggleStyle())
             .disabled(busy)
 
             Text(L("Locks the update asset folder so iOS can't download updates. Turn it off to cancel a previous block. TrollStore / jailbreak install only."))
