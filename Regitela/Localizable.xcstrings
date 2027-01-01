@@ -6042,6 +6042,12 @@
             "state": "translated",
             "value": "锁定更新资源文件夹，系统无法下载更新。关闭可取消之前的屏蔽。仅巨魔/越狱安装可用。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鎖定更新資源資料夾，系統無法下載更新。關閉可取消先前的封鎖。僅限巨魔／越獄安裝使用。"
+          }
         }
       }
     },
@@ -6051,6 +6057,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "已屏蔽更新。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已封鎖更新。"
           }
         }
       }
@@ -6062,6 +6074,12 @@
             "state": "translated",
             "value": "已取消屏蔽更新。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已取消封鎖更新。"
+          }
         }
       }
     },
@@ -6071,6 +6089,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "失败：%@"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失敗：%@"
           }
         }
       }
@@ -6082,6 +6106,12 @@
             "state": "translated",
             "value": "巨魔永久屏蔽更新（赵楠方法）"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "巨魔永久封鎖更新（趙楠方法）"
+          }
         }
       }
     },
@@ -6091,6 +6121,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "延迟 OTA 操作流程"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "延遲 OTA 操作流程"
           }
         }
       }
@@ -6102,6 +6138,12 @@
             "state": "translated",
             "value": "如果曾经使用过赵楠永久屏蔽更新方法，先用本应用内的开关取消屏蔽。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果曾經使用過趙楠永久封鎖更新方法，請先用本應用程式內的開關取消封鎖。"
+          }
         }
       }
     },
@@ -6111,6 +6153,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "开启下方设备监督模式后重启设备，重启后查看设置顶部是否显示监管。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "開啟下方裝置監督模式後重新啟動裝置，重新啟動後查看設定頂部是否顯示監管。"
           }
         }
       }
@@ -6122,6 +6170,12 @@
             "state": "translated",
             "value": "安装下方对应的延迟 OTA 描述文件，然后到设置里检查更新。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "安裝下方對應的延遲 OTA 描述檔，然後到設定裡檢查更新。"
+          }
         }
       }
     },
@@ -6131,6 +6185,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "请删除「设置-通用-VPN与设备管理」里的 tvo26 屏蔽更新描述文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請刪除「設定-一般-VPN 與裝置管理」裡的 tvo26 封鎖更新描述檔。"
           }
         }
       }
@@ -6142,12 +6202,24 @@
             "state": "translated",
             "value": "如果检测不到对应的版本更新，请卸载描述文件后重启，重新安装描述文件。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果偵測不到對應的版本更新，請移除描述檔後重新啟動，再重新安裝描述檔。"
+          }
         }
       }
     },
     "Got It": {
       "localizations": {
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已了解"
+          }
+        },
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "已了解"
@@ -6162,6 +6234,12 @@
             "state": "translated",
             "value": "不再提醒"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不再提醒"
+          }
         }
       }
     },
@@ -6171,6 +6249,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "巨魔 3.0 尚未官宣支持版本，请谨慎更新！目前已官宣巨魔 3.0 不支持 iOS 27。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "巨魔 3.0 尚未正式宣布支援版本，請謹慎更新！目前已正式宣布巨魔 3.0 不支援 iOS 27。"
           }
         }
       }
@@ -6182,6 +6266,12 @@
             "state": "translated",
             "value": "iOS 27 越狱也尚未有确定支持的版本，请保持 iOS 27 尽量低的版本，请勿更新到最新版本。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 越獄也尚未有確定支援的版本，請保持 iOS 27 盡量低的版本，請勿更新到最新版本。"
+          }
         }
       }
     },
@@ -6191,6 +6281,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "让巨魔再次伟大！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "讓巨魔再次偉大！"
           }
         }
       }
@@ -6208,6 +6304,12 @@
             "state": "translated",
             "value": "请在 %@ 上下载"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請在 %@ 上下載"
+          }
         }
       }
     },
@@ -6224,6 +6326,12 @@
             "state": "translated",
             "value": "iOS 27 及以上不支持"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 及以上不支援"
+          }
         }
       }
     },
@@ -6236,6 +6344,12 @@
           }
         },
         "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alternate 需要 iOS/iPadOS 14.5+"
+          }
+        },
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
             "value": "Alternate 需要 iOS/iPadOS 14.5+"
@@ -6256,6 +6370,12 @@
             "state": "translated",
             "value": "不高于当前版本"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不高於目前版本"
+          }
         }
       }
     },
@@ -6271,6 +6391,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "无延迟数据（离线快照）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無延遲資料（離線快照）"
           }
         }
       }
@@ -6288,6 +6414,12 @@
             "state": "translated",
             "value": "此版本无有效延迟天数，请刷新后重试。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "此版本無有效延遲天數，請重新整理後重試。"
+          }
         }
       }
     },
@@ -6303,6 +6435,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "离线快照数据，日期可能已过期；无延迟数据的版本不能下载。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "離線快照資料，日期可能已過期；無延遲資料的版本不能下載。"
           }
         }
       }
@@ -6320,6 +6458,12 @@
             "state": "translated",
             "value": "关闭自动更新，删除 Beta 描述文件并关闭 Beta 更新。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "關閉自動更新，刪除 Beta 描述檔並關閉 Beta 更新。"
+          }
         }
       }
     },
@@ -6335,6 +6479,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在准备升级当天安装下方对应的延迟 OTA 描述文件，然后到设置里检查更新。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在準備升級當天安裝下方對應的延遲 OTA 描述檔，然後到設定裡檢查更新。"
           }
         }
       }
@@ -6352,6 +6502,12 @@
             "state": "translated",
             "value": "只有设置里显示的正是目标版本才安装；如果显示更高版本，不要安装。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "只有設定裡顯示的正是目標版本才安裝；如果顯示更高版本，請不要安裝。"
+          }
         }
       }
     },
@@ -6367,6 +6523,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "升级完成后，删除延迟 OTA 描述文件并关闭监督模式。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "升級完成後，刪除延遲 OTA 描述檔並關閉監督模式。"
           }
         }
       }
@@ -6384,6 +6546,12 @@
             "state": "translated",
             "value": "剩余"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "剩餘"
+          }
         }
       }
     },
@@ -6399,6 +6567,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "已开启。请重启设备，然后再安装描述文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已開啟。請重新啟動裝置，然後再安裝描述檔。"
           }
         }
       }
@@ -6416,6 +6590,12 @@
             "state": "translated",
             "value": "已关闭。请重启设备生效。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "已關閉。請重新啟動裝置生效。"
+          }
         }
       }
     },
@@ -6432,6 +6612,12 @@
             "state": "translated",
             "value": "如果设备已被 MDM 管理，请不要使用。下次注销或重启后可能出现设置屏幕。重启设备后生效。"
           }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果裝置已被 MDM 管理，請不要使用。下次登出或重新啟動後可能出現設定畫面。重新啟動裝置後生效。"
+          }
         }
       }
     },
@@ -6447,6 +6633,12 @@
           "stringUnit": {
             "state": "translated",
             "value": "在主页开启监督模式，重启设备，然后下载目标版本的延迟 OTA 描述文件并在设置中安装。延迟 OTA 描述文件在 iOS 27 及以上无效。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "在首頁開啟監督模式，重新啟動裝置，然後下載目標版本的延遲 OTA 描述檔並在設定中安裝。延遲 OTA 描述檔在 iOS 27 及以上無效。"
           }
         }
       }
