@@ -6680,6 +6680,50 @@
           }
         }
       }
+    },
+    "Before updating, it is recommended to clean up the jailbreak/TrollStore environment to prevent jailbreak detection.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Before updating, it is recommended to clean up the jailbreak/TrollStore environment to prevent jailbreak detection."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新前建议清理越狱/巨魔环境，防止被越狱检测。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新前建議清理越獄／巨魔環境，避免被越獄偵測。"
+          }
+        }
+      }
+    },
+    "After updating, remove the Delayed OTA profile and turn Supervised Mode off. If you have no certificate to remove supervision, you can leave it on; supervision does not affect use.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "After updating, remove the Delayed OTA profile and turn Supervised Mode off. If you have no certificate to remove supervision, you can leave it on; supervision does not affect use."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "升级完成后，删除延迟 OTA 描述文件并关闭监督模式。如果你没证书取消监管模式，可以不取消，监管模式不影响使用。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "升級完成後，刪除延遲 OTA 描述檔並關閉監督模式。如果你沒有憑證取消監管模式，可以不取消，監管模式不影響使用。"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
