@@ -328,19 +328,19 @@ private struct DeviceInfoCard: View {
                 Text(L("Model"))
                     .font(.caption)
                     .foregroundColor(.secondary)
-                Text(DeviceInfo.modelIdentifier)
+                Text(DeviceInfo.marketingName)
                     .font(.subheadline.weight(.semibold))
             }
             .frame(maxWidth: .infinity, alignment: .leading)
 
-            VStack(alignment: .trailing, spacing: 2) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text(L("System"))
                     .font(.caption)
                     .foregroundColor(.secondary)
                 Text(DeviceInfo.systemVersionString)
                     .font(.subheadline.weight(.semibold))
             }
-            .frame(maxWidth: .infinity, alignment: .trailing)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
