@@ -4240,6 +4240,166 @@
           }
         }
       }
+    },
+    "Confirm": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirm"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "确认"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "確認"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xác nhận"
+          }
+        }
+      }
+    },
+    "Unable to change Supervised Mode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unable to change Supervised Mode"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无法修改监管模式"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無法修改監管模式"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "監督モードを変更できません"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "감독 모드를 변경할 수 없음"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không thể thay đổi Chế độ giám sát"
+          }
+        }
+      }
+    },
+    "Supervised Mode is enabled. Restart the device, then install the profile.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supervised Mode is enabled. Restart the device, then install the profile."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "监管模式已开启，请重启设备，然后再安装描述文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "監管模式已開啟，請重新啟動裝置，然後再安裝描述檔。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "監督モードを有効にしました。デバイスを再起動してからプロファイルをインストールしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "감독 모드가 켜졌습니다. 기기를 재시동한 뒤 프로파일을 설치하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã bật Chế độ giám sát. Hãy khởi động lại thiết bị rồi cài cấu hình."
+          }
+        }
+      }
+    },
+    "Please try signing the app with its Bundle Identifier changed to the certificate ID when installing. Supervision does not affect device use; it only shows text at the top of Settings. If it cannot be turned off, do not use computer software to turn it off, as compatibility issues may cause data loss on the device!": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Please try signing the app with its Bundle Identifier changed to the certificate ID when installing. Supervision does not affect device use; it only shows text at the top of Settings. If it cannot be turned off, do not use computer software to turn it off, as compatibility issues may cause data loss on the device!"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "请尝试在签名的时候将应用 Bundle Identifier 改为证书 ID 安装。监管不会影响设备使用，仅设置顶部显示文字；如无法关闭，请勿使用电脑软件关闭，可能因适配问题导致设备丢失资料！"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "請嘗試在簽名時將應用的 Bundle Identifier 改為憑證 ID 安裝。監管不會影響裝置使用，僅在設定頂部顯示文字；如無法關閉，請勿使用電腦軟體關閉，可能因適配問題導致裝置遺失資料！"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "署名時にアプリの Bundle Identifier を証明書 ID に変更してインストールしてみてください。監督モードはデバイスの使用に影響せず、設定の上部に文字を表示するだけです。オフにできない場合は、PC ソフトでオフにしないでください。互換性の問題でデバイスのデータが失われる可能性があります！"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "서명할 때 앱의 Bundle Identifier를 인증서 ID로 변경하여 설치해 보세요. 감독은 기기 사용에 영향을 주지 않으며 설정 상단에 텍스트만 표시됩니다. 끌 수 없다면 컴퓨터 프로그램으로 끄지 마세요. 호환 문제로 기기의 데이터가 손실될 수 있습니다!"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hãy thử ký lại ứng dụng với Bundle Identifier đổi thành ID chứng chỉ khi cài đặt. Giám sát không ảnh hưởng đến việc sử dụng thiết bị, chỉ hiển thị chữ ở đầu Cài đặt. Nếu không tắt được, đừng dùng phần mềm máy tính để tắt, có thể gây mất dữ liệu thiết bị do vấn đề tương thích!"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
