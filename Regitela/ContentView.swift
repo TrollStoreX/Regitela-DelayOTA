@@ -389,31 +389,27 @@ private struct CountdownCard: View {
 
     @ViewBuilder
     private func countdownRow(_ entry: DelayedOTAEntry, now: Date) -> some View {
-        VStack(alignment: .leading, spacing: 2) {
-            HStack(alignment: .firstTextBaseline, spacing: 6) {
+        HStack(alignment: .center, spacing: 8) {
+            VStack(alignment: .leading, spacing: 2) {
                 Text("\(entry.platform) \(entry.version)")
                     .font(.title3.weight(.semibold))
                     .lineLimit(1)
-                    .minimumScaleFactor(0.75)
-                if let build = entry.build, !build.isEmpty {
-                    Text("(\(build))")
-                        .font(.subheadline)
+                    .minimumScaleFactor(0.8)
+                if let expiry = entry.expiry {
+                    Text("Expires \(formatDateShortTime(expiry))")
+                        .font(.caption)
                         .foregroundColor(.secondary)
                         .lineLimit(1)
                 }
-                Spacer(minLength: 8)
-                Text(remainingText(until: entry.expiry, now: now))
-                    .font(.title3.weight(.bold).monospacedDigit())
-                    .foregroundColor(remainingColor(until: entry.expiry, now: now))
-                    .lineLimit(1)
-                    .minimumScaleFactor(0.75)
-                    .layoutPriority(1)
             }
-            if let expiry = entry.expiry {
-                Text("Expires \(formatDateShortTime(expiry))")
-                    .font(.caption)
-                    .foregroundColor(.secondary)
-            }
+            Spacer(minLength: 4)
+            // As tall as the two lines on the left together.
+            Text(remainingText(until: entry.expiry, now: now))
+                .font(.system(size: 28, weight: .bold).monospacedDigit())
+                .foregroundColor(remainingColor(until: entry.expiry, now: now))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
+                .layoutPriority(1)
         }
     }
 
