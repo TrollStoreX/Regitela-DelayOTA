@@ -393,7 +393,8 @@ private struct CountdownCard: View {
                 now = date
             }
         }
-        .padding(16)
+        .padding(.horizontal, 22)
+        .padding(.vertical, 16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .glassCard()
     }
@@ -474,7 +475,8 @@ struct DelayedOTACategorySection: View {
                 }
             }
         }
-        .padding(16)
+        .padding(.horizontal, 22)
+        .padding(.vertical, 16)
         .frame(maxWidth: .infinity, alignment: .leading)
         .glassCard()
     }
@@ -511,7 +513,7 @@ private struct DelayedOTAEntryRow: View {
                         .font(.caption2)
                         .foregroundColor(.orange)
                 }
-                if let reason = entry.downloadUnavailableReason {
+                if let reason = entry.visibleDownloadUnavailableReason {
                     Text(reason)
                         .font(.caption2)
                         .foregroundColor(.orange)
@@ -540,9 +542,11 @@ private struct DelayedOTAEntryRow: View {
                 } label: {
                     if busy {
                         ProgressView()
+                            .frame(width: 32, height: 30)
                     } else {
-                        Text(L("Install"))
-                            .font(.subheadline.weight(.semibold))
+                        Image(systemName: "arrow.down.circle")
+                            .font(.title3)
+                            .frame(width: 32, height: 30)
                     }
                 }
                 .glassButtonStyle()
@@ -556,9 +560,10 @@ private struct DelayedOTAEntryRow: View {
                     }
                 }
             } else {
-                Text(L("Not supported"))
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundColor(Color.secondary.opacity(0.6))
+                Image(systemName: "nosign")
+                    .font(.title3)
+                    .foregroundColor(Color.secondary.opacity(0.5))
+                    .frame(width: 32, height: 30)
                     .accessibilityLabel(L("Not supported"))
             }
         }

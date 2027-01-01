@@ -24,6 +24,14 @@ struct DelayedOTAEntry: Identifiable, Hashable {
 
     var canDownload: Bool { downloadUnavailableReason == nil && expiry != nil }
 
+    /// Reason text shown under the row. The "not higher than current version"
+    /// notice is not shown (the row just gets the disabled icon).
+    var visibleDownloadUnavailableReason: String? {
+        guard let reason = downloadUnavailableReason else { return nil }
+        if reason == L("Not higher than current version") { return nil }
+        return reason
+    }
+
     /// Why this row must not be downloaded on this device, if any.
     /// The other platform's rows stay visible but are not downloadable.
     var downloadUnavailableReason: String? {
