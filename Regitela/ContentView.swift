@@ -361,7 +361,8 @@ private struct CountdownCard: View {
                 .font(.headline)
 
             VStack(spacing: 12) {
-                ForEach(store.countdownEntries) { entry in
+                ForEach(Array(store.countdownEntries.enumerated()), id: \.element.id) { index, entry in
+                    if index > 0 { Divider() }
                     countdownRow(entry, now: now)
                 }
                 if store.countdownEntries.isEmpty {
@@ -532,6 +533,11 @@ private struct DelayedOTAEntryRow: View {
                         Label("Share Profile", systemImage: "square.and.arrow.up")
                     }
                 }
+            } else {
+                Text(L("Not supported"))
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundColor(Color.secondary.opacity(0.6))
+                    .accessibilityLabel(L("Not supported"))
             }
         }
         .padding(.vertical, 8)
