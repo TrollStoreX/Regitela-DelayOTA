@@ -5,8 +5,10 @@ import UIKit
 struct ContentView: View {
     @StateObject private var console = Console()
     @StateObject private var store = DelayedOTAStore()
+    @ObservedObject private var supervisionDialog = SupervisionDialog.shared
 
     var body: some View {
+        ZStack {
         TabView {
             NavigationView {
                 HomeView(console: console, store: store)
@@ -29,6 +31,15 @@ struct ContentView: View {
         .onAppear {
             console.start()
             store.load()
+        }
+
+        if let kind = supervisionDialog.kind {
+            SupervisionDialogView(kind: kind) {
+                supervisionDialog.dismiss()
+            }
+            .transition(.opacity)
+            .zIndex(10)
+        }
         }
     }
 }

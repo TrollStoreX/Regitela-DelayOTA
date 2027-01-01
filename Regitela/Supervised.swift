@@ -60,13 +60,6 @@ struct SupervisedCard: View {
     @State private var status: String?
     @State private var failed = false
     @State private var busy = false
-    @State private var alert: SupervisedAlert?
-
-    private enum SupervisedAlert: String, Identifiable {
-        case enabled
-        case failed
-        var id: String { rawValue }
-    }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
@@ -118,22 +111,6 @@ struct SupervisedCard: View {
         .padding(16)
         .glassCard()
         .onAppear { refresh() }
-        .alert(item: $alert) { kind in
-            switch kind {
-            case .enabled:
-                return Alert(
-                    title: Text(L("Supervised Mode")),
-                    message: Text(L("Supervised Mode is enabled. Restart the device, then install the profile.")),
-                    dismissButton: .default(Text(L("Confirm")))
-                )
-            case .failed:
-                return Alert(
-                    title: Text(L("Unable to change Supervised Mode")),
-                    message: Text(L("Please try signing the app with its Bundle Identifier changed to the certificate ID when installing. Supervision does not affect device use; it only shows text at the top of Settings. If it cannot be turned off, do not use computer software to turn it off, as compatibility issues may cause data loss on the device!")),
-                    dismissButton: .default(Text(L("Got It")))
-                )
-            }
-        }
     }
 
     private var modeText: LocalizedStringKey {
@@ -189,7 +166,7 @@ struct SupervisedCard: View {
                            ? L("Set to ON. Restart the device, then install the profile.")
                            : L("Set to OFF. Restart the device to apply."),
                            failed: false)
-                    if enabled { alert = .enabled }
+                    if enabled { SupervisionDialog.shared.show(.enabled) }
                 case .failure(let error):
                     report(String(format: L("Failed to write: %@"), error.localizedDescription), failed: true)
                     if let actual = actual {
@@ -197,7 +174,7 @@ struct SupervisedCard: View {
                     } else {
                         mode = .unknown
                     }
-                    alert = .failed
+                    SupervisionDialog.shared.show(.failed)
                 }
                 busy = false
             }
