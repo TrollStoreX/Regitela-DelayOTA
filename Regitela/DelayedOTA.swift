@@ -34,11 +34,7 @@ struct DelayedOTAEntry: Identifiable, Hashable {
         }
         let system = ProcessInfo.processInfo.operatingSystemVersion
         if alternate && (system.majorVersion < 14 || (system.majorVersion == 14 && system.minorVersion < 5)) {
-            return L("Alternate requires iOS/iPadOS 14.5+")
-        }
-        let current = "\(system.majorVersion).\(system.minorVersion).\(system.patchVersion)"
-        if Self.compareVersions(version, current) <= 0 {
-            return L("Not higher than current version")
+            return platform == "iPadOS" ? L("Minimum requirement iPadOS 14.5") : L("Minimum requirement iOS 14.5")
         }
         guard let delayDays = delayDays, delayDays >= 1 else {
             return L("No delay data (offline snapshot)")

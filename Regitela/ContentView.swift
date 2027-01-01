@@ -335,6 +335,16 @@ private struct CountdownCard: View {
             .onReceive(timer) { date in
                 now = date
             }
+
+            Divider()
+
+            VStack(alignment: .leading, spacing: 2) {
+                Text(String(format: L("Model: %@"), DeviceInfo.modelIdentifier))
+                Text(String(format: L("System: %@"), DeviceInfo.systemVersionString))
+            }
+            .font(.footnote)
+            .foregroundColor(.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -432,14 +442,11 @@ private struct DelayedOTAEntryRow: View {
                         .foregroundColor(.secondary)
                 }
                 if entry.alternate {
-                    Text("Alternate · iOS/iPadOS 14.5+ required")
+                    Text(entry.platform == "iPadOS"
+                         ? L("Minimum requirement iPadOS 14.5")
+                         : L("Minimum requirement iOS 14.5"))
                         .font(.caption2)
                         .foregroundColor(.orange)
-                }
-                if entry.mdmUnavailable {
-                    Text("Not available with MDM")
-                        .font(.caption2)
-                        .foregroundColor(.secondary)
                 }
                 if let reason = entry.downloadUnavailableReason {
                     Text(reason)
@@ -469,13 +476,13 @@ private struct DelayedOTAEntryRow: View {
                     if busy {
                         ProgressView()
                     } else {
-                        Image(systemName: "arrow.down.circle")
-                            .font(.title3)
+                        Text(L("Install"))
+                            .font(.subheadline.weight(.semibold))
                     }
                 }
                 .glassButtonStyle()
                 .disabled(busy)
-                .accessibilityLabel("Install Profile")
+                .accessibilityLabel(L("Install"))
                 .contextMenu {
                     Button {
                         share()
