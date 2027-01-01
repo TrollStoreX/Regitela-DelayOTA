@@ -90,18 +90,7 @@
 				"zh-Hant",
 				ja,
 				ko,
-				de,
-				fr,
-				es,
-				ru,
-				"pt-BR",
 				vi,
-				ar,
-				id,
-				it,
-				nl,
-				th,
-				tr,
 			);
 			mainGroup = 3657C2D0303730E800908AE2;
 			minimizedProjectReferenceProxies = 1;

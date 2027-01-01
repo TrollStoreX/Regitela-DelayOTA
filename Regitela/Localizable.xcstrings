@@ -3,46 +3,22 @@
   "strings": {
     "About": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حول"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Über"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "About"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Acerca de"
+            "value": "关于"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "À propos"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tentang"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Info"
+            "value": "關於"
           }
         },
         "ja": {
@@ -57,98 +33,32 @@
             "value": "정보"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Over"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sobre"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "О приложении"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เกี่ยวกับ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Hakkında"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Giới thiệu"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关于"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "關於"
           }
         }
       }
     },
     "Don't use this if the device is already managed by MDM. A setup screen may appear after the next respring or reboot. Quit the Settings app to apply.": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا تستخدم هذا إذا كان الجهاز مُدارًا بالفعل بواسطة MDM. قد تظهر شاشة إعداد بعد إعادة التنشيط (respring) أو إعادة التشغيل التالية. أغلق تطبيق الإعدادات للتطبيق."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nicht verwenden, wenn das Gerät bereits per MDM verwaltet wird. Nach dem nächsten Respring oder Neustart kann ein Einrichtungsbildschirm erscheinen. Zum Übernehmen die Einstellungen-App beenden."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Don't use this if the device is already managed by MDM. A setup screen may appear after the next respring or reboot. Quit the Settings app to apply."
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "No lo uses si el dispositivo ya está gestionado por MDM. Puede aparecer una pantalla de configuración tras el próximo respring o reinicio. Cierra la app Ajustes para aplicar."
+            "value": "如果设备已由 MDM 管理，请勿使用。下次注销或重启后可能会出现设置界面。退出“设置”应用后生效。"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Ne l'utilisez pas si l'appareil est déjà géré par un MDM. Un écran de configuration peut apparaître après le prochain respring ou redémarrage. Quittez l'app Réglages pour appliquer."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jangan gunakan ini jika perangkat sudah dikelola oleh MDM. Layar pengaturan mungkin muncul setelah respring atau mulai ulang berikutnya. Keluar dari app Pengaturan untuk menerapkan."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Non usarlo se il dispositivo è già gestito tramite MDM. Dopo il prossimo respring o riavvio potrebbe comparire una schermata di configurazione. Chiudi l'app Impostazioni per applicare."
+            "value": "若裝置已由 MDM 管理，請勿使用。下次 respring 或重新開機後可能會出現設定畫面。結束「設定」App 後生效。"
           }
         },
         "ja": {
@@ -163,98 +73,32 @@
             "value": "이미 MDM으로 관리되는 기기에서는 사용하지 마세요. 다음 리스프링 또는 재부팅 후 설정 화면이 나타날 수 있습니다. 적용하려면 설정 앱을 종료하세요."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gebruik dit niet als het apparaat al door MDM wordt beheerd. Na de volgende respring of herstart kan een configuratiescherm verschijnen. Sluit de Instellingen-app af om toe te passen."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não use se o dispositivo já for gerenciado por MDM. Uma tela de configuração pode aparecer após o próximo respring ou reinício. Feche o app Ajustes para aplicar."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не используйте, если устройство уже управляется через MDM. После следующего respring или перезагрузки может появиться экран настройки. Для применения закройте приложение «Настройки»."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "อย่าใช้หากอุปกรณ์ถูกจัดการโดย MDM อยู่แล้ว หน้าจอตั้งค่าอาจปรากฏหลัง respring หรือรีบูตครั้งถัดไป ปิดแอปการตั้งค่าเพื่อให้มีผล"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cihaz zaten MDM tarafından yönetiliyorsa bunu kullanmayın. Sonraki respring veya yeniden başlatmadan sonra bir kurulum ekranı görünebilir. Uygulamak için Ayarlar uygulamasından çıkın."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Không dùng nếu thiết bị đã được quản lý bởi MDM. Màn hình thiết lập có thể xuất hiện sau lần respring hoặc khởi động lại tiếp theo. Thoát ứng dụng Cài đặt để áp dụng."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "如果设备已由 MDM 管理，请勿使用。下次注销或重启后可能会出现设置界面。退出“设置”应用后生效。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "若裝置已由 MDM 管理，請勿使用。下次 respring 或重新開機後可能會出現設定畫面。結束「設定」App 後生效。"
           }
         }
       }
     },
     "Failed to read: %@": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "فشلت القراءة: %@"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lesen fehlgeschlagen: %@"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Failed to read: %@"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error al leer: %@"
+            "value": "读取失败：%@"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échec de la lecture : %@"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gagal membaca: %@"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lettura non riuscita: %@"
+            "value": "讀取失敗：%@"
           }
         },
         "ja": {
@@ -269,98 +113,32 @@
             "value": "읽기 실패: %@"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lezen mislukt: %@"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Falha ao ler: %@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось прочитать: %@"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "อ่านไม่สำเร็จ: %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Okunamadı: %@"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Đọc thất bại: %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "读取失败：%@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "讀取失敗：%@"
           }
         }
       }
     },
     "Failed to write: %@": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "فشلت الكتابة: %@"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schreiben fehlgeschlagen: %@"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Failed to write: %@"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Error al escribir: %@"
+            "value": "写入失败：%@"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Échec de l'écriture : %@"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gagal menulis: %@"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scrittura non riuscita: %@"
+            "value": "寫入失敗：%@"
           }
         },
         "ja": {
@@ -375,98 +153,32 @@
             "value": "쓰기 실패: %@"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schrijven mislukt: %@"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Falha ao gravar: %@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не удалось записать: %@"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เขียนไม่สำเร็จ: %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yazılamadı: %@"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Ghi thất bại: %@"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "写入失败：%@"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "寫入失敗：%@"
           }
         }
       }
     },
     "Home": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الرئيسية"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Home"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inicio"
+            "value": "主页"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Accueil"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Beranda"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Home"
+            "value": "主頁"
           }
         },
         "ja": {
@@ -481,98 +193,32 @@
             "value": "홈"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Start"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Início"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Главная"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "หน้าหลัก"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ana Sayfa"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Trang chủ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主页"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "主頁"
           }
         }
       }
     },
     "How to Use": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "طريقة الاستخدام"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anleitung"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "How to Use"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cómo usar"
+            "value": "使用方法"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mode d'emploi"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cara Penggunaan"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Come usare"
+            "value": "使用方法"
           }
         },
         "ja": {
@@ -587,98 +233,32 @@
             "value": "사용 방법"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gebruiksaanwijzing"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Como usar"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Как пользоваться"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "วิธีใช้"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nasıl Kullanılır"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Hướng dẫn"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用方法"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "使用方法"
           }
         }
       }
     },
     "OFF": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إيقاف"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aus"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "OFF"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desactivado"
+            "value": "关"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Désactivé"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mati"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disattivato"
+            "value": "關"
           }
         },
         "ja": {
@@ -693,98 +273,32 @@
             "value": "끔"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uit"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desativado"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выкл."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ปิด"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kapalı"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Tắt"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "关"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "關"
           }
         }
       }
     },
     "ON": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تشغيل"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ein"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "ON"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activado"
+            "value": "开"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activé"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nyala"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Attivato"
+            "value": "開"
           }
         },
         "ja": {
@@ -799,98 +313,32 @@
             "value": "켬"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aan"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ativado"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Вкл."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เปิด"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Açık"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Bật"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "开"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "開"
           }
         }
       }
     },
     "Refresh": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تحديث"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktualisieren"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Refresh"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Actualizar"
+            "value": "刷新"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Actualiser"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Segarkan"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aggiorna"
+            "value": "重新整理"
           }
         },
         "ja": {
@@ -905,98 +353,32 @@
             "value": "새로 고침"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Vernieuw"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Atualizar"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обновить"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "รีเฟรช"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yenile"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Làm mới"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "刷新"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "重新整理"
           }
         }
       }
     },
     "Set to OFF. Quit the Settings app to apply.": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم الإيقاف. أغلق تطبيق الإعدادات للتطبيق."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deaktiviert. Zum Übernehmen die Einstellungen-App beenden."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Set to OFF. Quit the Settings app to apply."
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desactivado. Cierra la app Ajustes para aplicar."
+            "value": "已关闭。退出“设置”应用后生效。"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Désactivé. Quittez l'app Réglages pour appliquer."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diatur ke Mati. Keluar dari app Pengaturan untuk menerapkan."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Disattivato. Chiudi l'app Impostazioni per applicare."
+            "value": "已關閉。結束「設定」App 後生效。"
           }
         },
         "ja": {
@@ -1011,98 +393,32 @@
             "value": "껐습니다. 설정 앱을 종료하면 적용됩니다."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uitgeschakeld. Sluit de Instellingen-app af om toe te passen."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desativado. Feche o app Ajustes para aplicar."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Выключено. Закройте приложение «Настройки» для применения."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ปิดแล้ว ปิดแอปการตั้งค่าเพื่อให้มีผล"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kapalı olarak ayarlandı. Uygulamak için Ayarlar uygulamasından çıkın."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Đã tắt. Thoát ứng dụng Cài đặt để áp dụng."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已关闭。退出“设置”应用后生效。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已關閉。結束「設定」App 後生效。"
           }
         }
       }
     },
     "Set to ON. Quit the Settings app to apply.": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تم التشغيل. أغلق تطبيق الإعدادات للتطبيق."
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktiviert. Zum Übernehmen die Einstellungen-App beenden."
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Set to ON. Quit the Settings app to apply."
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activado. Cierra la app Ajustes para aplicar."
+            "value": "已开启。退出“设置”应用后生效。"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Activé. Quittez l'app Réglages pour appliquer."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Diatur ke Nyala. Keluar dari app Pengaturan untuk menerapkan."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Attivato. Chiudi l'app Impostazioni per applicare."
+            "value": "已開啟。結束「設定」App 後生效。"
           }
         },
         "ja": {
@@ -1117,98 +433,32 @@
             "value": "켰습니다. 설정 앱을 종료하면 적용됩니다."
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ingeschakeld. Sluit de Instellingen-app af om toe te passen."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ativado. Feche o app Ajustes para aplicar."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Включено. Закройте приложение «Настройки» для применения."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เปิดแล้ว ปิดแอปการตั้งค่าเพื่อให้มีผล"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Açık olarak ayarlandı. Uygulamak için Ayarlar uygulamasından çıkın."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Đã bật. Thoát ứng dụng Cài đặt để áp dụng."
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已开启。退出“设置”应用后生效。"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "已開啟。結束「設定」App 後生效。"
           }
         }
       }
     },
     "Supervised Mode": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الوضع الخاضع للإشراف"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Betreuter Modus"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Supervised Mode"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Modo supervisado"
+            "value": "监管模式"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Mode supervisé"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mode Diawasi"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modalità supervisionata"
+            "value": "監管模式"
           }
         },
         "ja": {
@@ -1223,98 +473,32 @@
             "value": "감독 모드"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Begeleide modus"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Modo supervisionado"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Режим контроля"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "โหมดควบคุมดูแล"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Denetimli Mod"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chế độ giám sát"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "监管模式"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "監管模式"
           }
         }
       }
     },
     "Unknown": {
       "localizations": {
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "غير معروف"
-          }
-        },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unbekannt"
-          }
-        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Unknown"
           }
         },
-        "es": {
+        "zh-Hans": {
           "stringUnit": {
             "state": "translated",
-            "value": "Desconocido"
+            "value": "未知"
           }
         },
-        "fr": {
+        "zh-Hant": {
           "stringUnit": {
             "state": "translated",
-            "value": "Inconnu"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tidak diketahui"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sconosciuto"
+            "value": "未知"
           }
         },
         "ja": {
@@ -1329,52 +513,10 @@
             "value": "알 수 없음"
           }
         },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Onbekend"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Desconhecido"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Неизвестно"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ไม่ทราบ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bilinmiyor"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Không rõ"
-          }
-        },
-        "zh-Hans": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未知"
-          }
-        },
-        "zh-Hant": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "未知"
           }
         }
       }
@@ -1411,76 +553,10 @@
             "value": "이전 버전"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alte Versionen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Anciennes versions"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versiones anteriores"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Старые версии"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versões antigas"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Phiên bản cũ"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الإصدارات القديمة"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versi Lama"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versioni precedenti"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Oude versies"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เวอร์ชันเก่า"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Eski Sürümler"
           }
         }
       }
@@ -1517,76 +593,10 @@
             "value": "로그 내보내기"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Log exportieren"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exporter le journal"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exportar registro"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Экспорт журнала"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Exportar log"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Xuất nhật ký"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تصدير السجل"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ekspor Log"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Esporta log"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Log exporteren"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ส่งออกบันทึก"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Günlüğü Dışa Aktar"
           }
         }
       }
@@ -1623,76 +633,10 @@
             "value": "지연 OTA 마감"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Frist für verzögertes OTA"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Échéance OTA différée"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fecha límite de OTA diferida"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Срок отложенного OTA"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Prazo do OTA adiado"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Hạn OTA trì hoãn"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الموعد النهائي لـ OTA المؤجل"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Batas Waktu OTA Tertunda"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scadenza OTA posticipata"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Deadline uitgestelde OTA"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "กำหนดเวลา OTA แบบหน่วง"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gecikmeli OTA Son Tarihi"
           }
         }
       }
@@ -1729,76 +673,10 @@
             "value": "지연 OTA 리소스 불러오는 중…"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verzögerte OTA-Ressourcen werden geladen…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chargement des ressources OTA différées…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cargando recursos de OTA diferida…"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Загрузка ресурсов отложенного OTA…"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carregando recursos de OTA adiado…"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Đang tải tài nguyên OTA trì hoãn…"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ تحميل موارد OTA المؤجل…"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Memuat sumber OTA tertunda…"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Caricamento risorse OTA posticipate…"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uitgestelde OTA-bronnen laden…"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "กำลังโหลดทรัพยากร OTA แบบหน่วง…"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gecikmeli OTA kaynakları yükleniyor…"
           }
         }
       }
@@ -1835,76 +713,10 @@
             "value": "불러오는 중…"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wird geladen…"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Chargement…"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Cargando…"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Загрузка…"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Carregando…"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Đang tải…"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "جارٍ التحميل…"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Memuat…"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Caricamento…"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Laden…"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "กำลังโหลด…"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Yükleniyor…"
           }
         }
       }
@@ -1941,76 +753,10 @@
             "value": "아직 마감 데이터가 없습니다. 당겨서 새로고침하세요."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noch keine Fristdaten. Zum Aktualisieren ziehen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune donnée d'échéance pour le moment. Tirez pour actualiser."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aún no hay datos de fecha límite. Desliza para actualizar."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Данных о сроках пока нет. Потяните для обновления."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ainda sem dados de prazo. Puxe para atualizar."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chưa có dữ liệu hạn. Kéo để làm mới."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا توجد بيانات موعد بعد. اسحب للتحديث."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Belum ada data batas waktu. Tarik untuk menyegarkan."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessun dato di scadenza. Tira per aggiornare."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nog geen deadlinegegevens. Trek om te vernieuwen."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ยังไม่มีข้อมูลกำหนดเวลา ดึงเพื่อรีเฟรช"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Henüz son tarih verisi yok. Yenilemek için çekin."
           }
         }
       }
@@ -2047,76 +793,10 @@
             "value": "다시 시도"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Erneut versuchen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Réessayer"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Reintentar"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Повторить"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tentar novamente"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Thử lại"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "إعادة المحاولة"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Coba Lagi"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Riprova"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Opnieuw proberen"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ลองอีกครั้ง"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tekrar Dene"
           }
         }
       }
@@ -2153,76 +833,10 @@
             "value": "지연 OTA 프로파일은 iOS 27 이상에서 지원되지 않습니다. iOS 27 이상 기기에서는 사용할 수 없습니다."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profile für verzögertes OTA werden unter iOS 27 und höher nicht unterstützt. Auf iOS 27 oder höher können sie nicht verwendet werden."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Les profils OTA différés ne sont pas pris en charge sur iOS 27 et versions ultérieures. Ils sont inutilisables sur iOS 27 ou ultérieur."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Los perfiles de OTA diferida no son compatibles con iOS 27 y posteriores. No podrás usarlos en iOS 27 o posterior."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Профили отложенного OTA не поддерживаются в iOS 27 и выше. На iOS 27 и выше их использовать нельзя."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Perfis de OTA adiado não são compatíveis com iOS 27 e posteriores. Não é possível usá-los no iOS 27 ou posterior."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Hồ sơ OTA trì hoãn không được hỗ trợ trên iOS 27 trở lên. Bạn không thể dùng chúng trên iOS 27 trở lên."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ملفات OTA المؤجل غير مدعومة على iOS 27 والإصدارات الأحدث. لن تتمكن من استخدامها على iOS 27 أو أحدث."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profil OTA tertunda tidak didukung di iOS 27 ke atas. Anda tidak dapat menggunakannya di iOS 27 ke atas."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "I profili OTA posticipati non sono supportati su iOS 27 e successivi. Non puoi usarli su iOS 27 o successivo."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profielen voor uitgestelde OTA worden niet ondersteund op iOS 27 en hoger. Je kunt ze niet gebruiken op iOS 27 of hoger."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "โปรไฟล์ OTA แบบหน่วงไม่รองรับบน iOS 27 ขึ้นไป คุณจะใช้ไม่ได้บน iOS 27 ขึ้นไป"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gecikmeli OTA profilleri iOS 27 ve üzerinde desteklenmez. iOS 27 veya üzerinde kullanamazsınız."
           }
         }
       }
@@ -2259,76 +873,10 @@
             "value": "마지막 업데이트: %@"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zuletzt aktualisiert: %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dernière mise à jour : %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Última actualización: %@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Обновлено: %@"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Última atualização: %@"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Cập nhật lần cuối: %@"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "آخر تحديث: %@"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terakhir diperbarui: %@"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultimo aggiornamento: %@"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Laatst bijgewerkt: %@"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "อัปเดตล่าสุด: %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Son güncelleme: %@"
           }
         }
       }
@@ -2365,76 +913,10 @@
             "value": "출처: dhinakg.github.io/delayed-otas.html"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Quelle: dhinakg.github.io/delayed-otas.html"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Source : dhinakg.github.io/delayed-otas.html"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fuente: dhinakg.github.io/delayed-otas.html"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Источник: dhinakg.github.io/delayed-otas.html"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fonte: dhinakg.github.io/delayed-otas.html"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Nguồn: dhinakg.github.io/delayed-otas.html"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "المصدر: dhinakg.github.io/delayed-otas.html"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sumber: dhinakg.github.io/delayed-otas.html"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Fonte: dhinakg.github.io/delayed-otas.html"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bron: dhinakg.github.io/delayed-otas.html"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ที่มา: dhinakg.github.io/delayed-otas.html"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kaynak: dhinakg.github.io/delayed-otas.html"
           }
         }
       }
@@ -2471,76 +953,10 @@
             "value": "Apple은 언제든 버전을 철회할 수 있습니다. 만료일은 추정치입니다."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple kann eine Version jederzeit zurückziehen. Ablaufdaten sind Schätzungen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple peut retirer une version à tout moment. Les dates d'expiration sont des estimations."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple puede retirar una versión en cualquier momento. Las fechas de caducidad son estimaciones."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple может отозвать версию в любой момент. Даты окончания — оценки."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "A Apple pode remover uma versão a qualquer momento. As datas de expiração são estimativas."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Apple có thể rút một phiên bản bất cứ lúc nào. Ngày hết hạn chỉ là ước tính."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قد تسحب Apple إصدارًا في أي وقت. تواريخ الانتهاء تقديرية."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple dapat menarik versi kapan saja. Tanggal kedaluwarsa adalah perkiraan."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple può ritirare una versione in qualsiasi momento. Le date di scadenza sono stime."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple kan een versie op elk moment intrekken. Vervaldatums zijn schattingen."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple อาจถอนเวอร์ชันได้ทุกเมื่อ วันหมดอายุเป็นเพียงการประมาณ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Apple bir sürümü her an geri çekebilir. Sona erme tarihleri tahmindir."
           }
         }
       }
@@ -2577,76 +993,10 @@
             "value": "만료됨"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Abgelaufen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expiré"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Caducado"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Истёк"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expirado"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Đã hết hạn"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "منتهٍ"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kedaluwarsa"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scaduto"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verlopen"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "หมดอายุแล้ว"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Süresi doldu"
           }
         }
       }
@@ -2683,76 +1033,10 @@
             "value": "최신 버전"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Neueste Version"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Dernière version"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Última versión"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Последняя версия"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versão mais recente"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Phiên bản mới nhất"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "أحدث إصدار"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Versi terbaru"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ultima versione"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nieuwste versie"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เวอร์ชันล่าสุด"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En son sürüm"
           }
         }
       }
@@ -2789,76 +1073,10 @@
             "value": "Alternate · iOS/iPadOS 14.5+ 필요"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alternate · iOS/iPadOS 14.5+ erforderlich"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alternate · iOS/iPadOS 14.5+ requis"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alternate · requiere iOS/iPadOS 14.5+"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alternate · требуется iOS/iPadOS 14.5+"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alternate · requer iOS/iPadOS 14.5+"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Alternate · cần iOS/iPadOS 14.5+"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alternate · يتطلب iOS/iPadOS 14.5+"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alternate · perlu iOS/iPadOS 14.5+"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alternate · richiede iOS/iPadOS 14.5+"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alternate · iOS/iPadOS 14.5+ vereist"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alternate · ต้องใช้ iOS/iPadOS 14.5+"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Alternate · iOS/iPadOS 14.5+ gerekli"
           }
         }
       }
@@ -2895,76 +1113,10 @@
             "value": "MDM에서는 사용 불가"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Mit MDM nicht verfügbar"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Non disponible avec MDM"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No disponible con MDM"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Недоступно с MDM"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Indisponível com MDM"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Không dùng được với MDM"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "غير متاح مع MDM"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tidak tersedia dengan MDM"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Non disponibile con MDM"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Niet beschikbaar met MDM"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ใช้ไม่ได้กับ MDM"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "MDM ile kullanılamaz"
           }
         }
       }
@@ -3001,76 +1153,10 @@
             "value": "프로파일 다운로드"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profil herunterladen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Télécharger le profil"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Descargar perfil"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Скачать профиль"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Baixar perfil"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Tải hồ sơ"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تنزيل الملف"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Unduh Profil"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scarica profilo"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profiel downloaden"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ดาวน์โหลดโปรไฟล์"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profili İndir"
           }
         }
       }
@@ -3107,76 +1193,10 @@
             "value": "아직 이전 버전 리소스가 없습니다. 당겨서 새로고침하세요."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Noch keine Ressourcen für alte Versionen. Zum Aktualisieren ziehen."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune ressource d'ancienne version pour le moment. Tirez pour actualiser."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aún no hay recursos de versiones anteriores. Desliza para actualizar."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ресурсов старых версий пока нет. Потяните для обновления."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ainda sem recursos de versões antigas. Puxe para atualizar."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chưa có tài nguyên phiên bản cũ. Kéo để làm mới."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا توجد موارد إصدارات قديمة بعد. اسحب للتحديث."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Belum ada sumber versi lama. Tarik untuk menyegarkan."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nessuna risorsa di versioni precedenti. Tira per aggiornare."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Nog geen bronnen voor oude versies. Trek om te vernieuwen."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ยังไม่มีทรัพยากรเวอร์ชันเก่า ดึงเพื่อรีเฟรช"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Henüz eski sürüm kaynağı yok. Yenilemek için çekin."
           }
         }
       }
@@ -3213,76 +1233,10 @@
             "value": "감독 모드 스위치와 지연 OTA 리소스. 이 빌드에서는 업스트림의 다른 모든 기능이 제거되었습니다."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schalter für den überwachten Modus und Ressourcen für verzögertes OTA. Alle anderen Upstream-Funktionen wurden in diesem Build entfernt."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Interrupteur du mode supervisé et ressources OTA différées. Toutes les autres fonctions en amont ont été supprimées dans cette version."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Interruptor de modo supervisado y recursos de OTA diferida. Todas las demás funciones originales se eliminaron en esta compilación."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Переключатель режима супервизора и ресурсы отложенного OTA. Все остальные функции оригинала удалены в этой сборке."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Interruptor do modo supervisionado e recursos de OTA adiado. Todos os outros recursos originais foram removidos nesta compilação."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Công tắc Chế độ Giám sát và tài nguyên OTA trì hoãn. Mọi tính năng gốc khác đã bị loại bỏ trong bản này."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مفتاح وضع الإشراف وموارد OTA المؤجل. أُزيلت جميع ميزات المنبع الأخرى في هذا الإصدار."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sakelar Mode Terawasi dan sumber OTA tertunda. Semua fitur upstream lain dihapus dalam build ini."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Interruttore modalità supervisionata e risorse OTA posticipate. Tutte le altre funzioni originali sono state rimosse in questa build."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schakelaar voor begeleide modus en uitgestelde OTA-bronnen. Alle andere upstream-functies zijn in deze build verwijderd."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "สวิตช์โหมดกำกับดูแลและทรัพยากร OTA แบบหน่วง ฟีเจอร์ต้นฉบับอื่นทั้งหมดถูกลบในบิลด์นี้"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Denetimli Mod düğmesi ve gecikmeli OTA kaynakları. Bu derlemede diğer tüm upstream özellikleri kaldırıldı."
           }
         }
       }
@@ -3319,76 +1273,10 @@
             "value": "홈 탭에서 감독 모드를 켜고 설정 앱을 종료해 적용한 뒤, 대상 버전의 지연 OTA 프로파일을 다운로드해 설정에서 설치하세요. 지연 OTA 프로파일은 iOS 27 이상에서 작동하지 않습니다."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktivieren Sie den überwachten Modus auf dem Start-Tab, beenden Sie die Einstellungen-App zum Anwenden, laden Sie dann ein Profil für verzögertes OTA für Ihre Zielversion herunter und installieren Sie es in den Einstellungen. Profile für verzögertes OTA funktionieren unter iOS 27 und höher nicht."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activez le mode supervisé dans l'onglet Accueil, quittez l'app Réglages pour appliquer, puis téléchargez un profil OTA différé pour votre version cible et installez-le depuis Réglages. Les profils OTA différés ne fonctionnent pas sur iOS 27 et versions ultérieures."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Activa el modo supervisado en la pestaña Inicio, cierra la app Ajustes para aplicar, luego descarga un perfil de OTA diferida para tu versión objetivo e instálalo desde Ajustes. Los perfiles de OTA diferida no funcionan en iOS 27 y posteriores."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Включите режим супервизора на вкладке «Главная», закройте приложение «Настройки» для применения, затем скачайте профиль отложенного OTA для нужной версии и установите его в настройках. Профили отложенного OTA не работают в iOS 27 и выше."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ative o modo supervisionado na aba Início, feche o app Ajustes para aplicar, depois baixe um perfil de OTA adiado para a versão desejada e instale-o nos Ajustes. Perfis de OTA adiado não funcionam no iOS 27 e posteriores."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Bật Chế độ Giám sát ở tab Trang chủ, thoát ứng dụng Cài đặt để áp dụng, rồi tải hồ sơ OTA trì hoãn cho phiên bản đích và cài từ Cài đặt. Hồ sơ OTA trì hoãn không hoạt động trên iOS 27 trở lên."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "فعّل وضع الإشراف من تبويب الرئيسية، وأغلق تطبيق الإعدادات للتطبيق، ثم نزّل ملف OTA المؤجل للإصدار المستهدف وثبّته من الإعدادات. ملفات OTA المؤجل لا تعمل على iOS 27 والإصدارات الأحدث."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktifkan Mode Terawasi di tab Beranda, keluar dari app Pengaturan untuk menerapkan, lalu unduh profil OTA tertunda untuk versi target dan pasang dari Pengaturan. Profil OTA tertunda tidak bekerja di iOS 27 ke atas."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Attiva la modalità supervisionata nella scheda Home, chiudi l'app Impostazioni per applicare, poi scarica un profilo OTA posticipato per la versione desiderata e installalo da Impostazioni. I profili OTA posticipati non funzionano su iOS 27 e successivi."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schakel begeleide modus in op het tabblad Start, sluit de Instellingen-app om toe te passen, download daarna een profiel voor uitgestelde OTA voor je doelversie en installeer het via Instellingen. Profielen voor uitgestelde OTA werken niet op iOS 27 en hoger."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เปิดโหมดกำกับดูแลในแท็บหน้าแรก ออกจากแอปการตั้งค่าเพื่อใช้ จากนั้นดาวน์โหลดโปรไฟล์ OTA แบบหน่วงสำหรับเวอร์ชันเป้าหมายและติดตั้งจากการตั้งค่า โปรไฟล์ OTA แบบหน่วงใช้ไม่ได้บน iOS 27 ขึ้นไป"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ana sekmede Denetimli Modu açın, uygulamak için Ayarlar uygulamasından çıkın, ardından hedef sürüm için gecikmeli OTA profilini indirip Ayarlar'dan yükleyin. Gecikmeli OTA profilleri iOS 27 ve üzerinde çalışmaz."
           }
         }
       }
@@ -3425,76 +1313,10 @@
             "value": "이미 MDM으로 관리되는 기기에서는 감독 모드를 켜지 마세요. 먼저 백업하세요."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aktivieren Sie den überwachten Modus nicht auf einem Gerät, das bereits per MDM verwaltet wird. Sichern Sie Ihr Gerät zuerst."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "N'activez pas le mode supervisé sur un appareil déjà géré par MDM. Sauvegardez d'abord votre appareil."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "No actives el modo supervisado en un dispositivo ya gestionado por MDM. Haz primero una copia de seguridad."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Не включайте режим супервизора на устройстве, уже управляемом MDM. Сначала сделайте резервную копию."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Não ative o modo supervisionado em um dispositivo já gerenciado por MDM. Faça backup primeiro."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Đừng bật Chế độ Giám sát trên thiết bị đã được MDM quản lý. Hãy sao lưu trước."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "لا تفعّل وضع الإشراف على جهاز يُدار بالفعل عبر MDM. انسخ جهازك احتياطيًا أولًا."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Jangan aktifkan Mode Terawasi di perangkat yang sudah dikelola MDM. Cadangkan perangkat dulu."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Non attivare la modalità supervisionata su un dispositivo già gestito da MDM. Esegui prima un backup."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Schakel begeleide modus niet in op een apparaat dat al door MDM wordt beheerd. Maak eerst een back-up."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "อย่าเปิดโหมดกำกับดูแลบนอุปกรณ์ที่จัดการโดย MDM อยู่แล้ว สำรองข้อมูลก่อน"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Zaten MDM ile yönetilen bir cihazda Denetimli Modu açmayın. Önce yedekleyin."
           }
         }
       }
@@ -3531,76 +1353,10 @@
             "value": "크레딧"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Credits"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crédits"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Créditos"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Благодарности"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Créditos"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Ghi công"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "الشكر"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kredit"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Crediti"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Credits"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "เครดิต"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Katkıda Bulunanlar"
           }
         }
       }
@@ -3637,76 +1393,10 @@
             "value": "업스트림 Regitela와 동일한 GPL-3.0 라이선스입니다."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Lizenziert unter GPL-3.0, wie das Upstream-Regitela."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sous licence GPL-3.0, comme Regitela en amont."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Licencia GPL-3.0, igual que Regitela original."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Лицензия GPL-3.0, как у оригинальной Regitela."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Licenciado sob GPL-3.0, como o Regitela original."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Giấy phép GPL-3.0, giống Regitela gốc."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مرخّص بموجب GPL-3.0 مثل Regitela الأصلي."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Berlisensi GPL-3.0, sama seperti Regitela upstream."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Licenza GPL-3.0, come Regitela originale."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GPL-3.0-licentie, net als upstream Regitela."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "สัญญาอนุญาต GPL-3.0 เช่นเดียวกับ Regitela ต้นฉบับ"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Upstream Regitela gibi GPL-3.0 lisanslıdır."
           }
         }
       }
@@ -3743,76 +1433,10 @@
             "value": "iOS (iOS 27 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS (Geräte mit iOS 27)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS (appareils compatibles iOS 27)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS (dispositivos compatibles con iOS 27)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS (устройства с поддержкой iOS 27)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS (dispositivos compatíveis com iOS 27)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "iOS (thiết bị hỗ trợ iOS 27)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS (الأجهزة الداعمة لـ iOS 27)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS (perangkat pendukung iOS 27)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS (dispositivi compatibili con iOS 27)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS (apparaten met iOS 27)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS (อุปกรณ์ที่รองรับ iOS 27)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS (iOS 27 destekleyen cihazlar)"
           }
         }
       }
@@ -3849,76 +1473,10 @@
             "value": "iPadOS (iPadOS 27 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS (Geräte mit iPadOS 27)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS (appareils compatibles iPadOS 27)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS (dispositivos compatibles con iPadOS 27)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS (устройства с поддержкой iPadOS 27)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS (dispositivos compatíveis com iPadOS 27)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "iPadOS (thiết bị hỗ trợ iPadOS 27)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS (الأجهزة الداعمة لـ iPadOS 27)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS (perangkat pendukung iPadOS 27)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS (dispositivi compatibili con iPadOS 27)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS (apparaten met iPadOS 27)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS (อุปกรณ์ที่รองรับ iPadOS 27)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS (iPadOS 27 destekleyen cihazlar)"
           }
         }
       }
@@ -3955,76 +1513,10 @@
             "value": "확인"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ОК"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "OK"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "حسنًا"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OK"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ตกลง"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tamam"
           }
         }
       }
@@ -4061,82 +1553,22 @@
             "value": "만료 %@"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Läuft ab %@"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expire le %@"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Caduca %@"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Истекает %@"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Expira em %@"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Hết hạn %@"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ينتهي %@"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kedaluwarsa %@"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Scade %@"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verloopt %@"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "หมดอายุ %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Sona eriyor %@"
           }
         }
       }
     },
     "Delayed OTA": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delayed OTA"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4161,82 +1593,22 @@
             "value": "지연 OTA"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Verzögertes OTA"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OTA différée"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OTA diferida"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Отложенное OTA"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OTA adiado"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "OTA trì hoãn"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OTA المؤجل"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OTA Tertunda"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OTA posticipata"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Uitgestelde OTA"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "OTA แบบหน่วง"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Gecikmeli OTA"
           }
         }
       }
     },
     "d": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "d"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4261,82 +1633,22 @@
             "value": "일"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "T"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "j"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "d"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "д"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "d"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "ngày"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "يوم"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "h"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "g"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "d"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "วัน"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "g"
           }
         }
       }
     },
     "Install Profile": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install Profile"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4361,82 +1673,22 @@
             "value": "프로파일 설치"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profil installieren"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Installer le profil"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instalar perfil"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Установить профиль"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Instalar perfil"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Cài hồ sơ"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "تثبيت الملف"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pasang Profil"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Installa profilo"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profiel installeren"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ติดตั้งโปรไฟล์"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profili Yükle"
           }
         }
       }
     },
     "Share Profile": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share Profile"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4461,82 +1713,22 @@
             "value": "프로파일 공유"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profil teilen"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Partager le profil"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compartir perfil"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Поделиться профилем"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Compartilhar perfil"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Chia sẻ hồ sơ"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "مشاركة الملف"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bagikan Profil"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Condividi profilo"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profiel delen"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "แชร์โปรไฟล์"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Profili Paylaş"
           }
         }
       }
     },
     "iOS Legacy v4 (devices supporting up to iOS 18)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS Legacy v4 (devices supporting up to iOS 18)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4561,82 +1753,22 @@
             "value": "iOS 구버전 v4 (최대 iOS 18 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v4 (Geräte bis iOS 18)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v4 (appareils jusqu'à iOS 18)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v4 (dispositivos hasta iOS 18)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v4 (устройства до iOS 18)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v4 (dispositivos até iOS 18)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "iOS Legacy v4 (thiết bị tối đa iOS 18)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v4 (أجهزة حتى iOS 18)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v4 (perangkat hingga iOS 18)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v4 (dispositivi fino a iOS 18)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v4 (apparaten tot iOS 18)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v4 (อุปกรณ์สูงสุด iOS 18)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v4 (iOS 18 sürümüne kadar cihazlar)"
           }
         }
       }
     },
     "iOS Legacy v3 (devices supporting up to iOS 16)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS Legacy v3 (devices supporting up to iOS 16)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4661,82 +1793,22 @@
             "value": "iOS 구버전 v3 (최대 iOS 16 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v3 (Geräte bis iOS 16)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v3 (appareils jusqu'à iOS 16)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v3 (dispositivos hasta iOS 16)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v3 (устройства до iOS 16)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v3 (dispositivos até iOS 16)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "iOS Legacy v3 (thiết bị tối đa iOS 16)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v3 (أجهزة حتى iOS 16)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v3 (perangkat hingga iOS 16)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v3 (dispositivi fino a iOS 16)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v3 (apparaten tot iOS 16)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v3 (อุปกรณ์สูงสุด iOS 16)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v3 (iOS 16 sürümüne kadar cihazlar)"
           }
         }
       }
     },
     "iOS Legacy v2 (device supporting up to iOS 15)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS Legacy v2 (device supporting up to iOS 15)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4761,82 +1833,22 @@
             "value": "iOS 구버전 v2 (최대 iOS 15 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v2 (Geräte bis iOS 15)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v2 (appareils jusqu'à iOS 15)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v2 (dispositivos hasta iOS 15)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v2 (устройства до iOS 15)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v2 (dispositivos até iOS 15)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "iOS Legacy v2 (thiết bị tối đa iOS 15)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v2 (أجهزة حتى iOS 15)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v2 (perangkat hingga iOS 15)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v2 (dispositivi fino a iOS 15)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v2 (apparaten tot iOS 15)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v2 (อุปกรณ์สูงสุด iOS 15)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy v2 (iOS 15 sürümüne kadar cihazlar)"
           }
         }
       }
     },
     "iOS Legacy (device supporting up to iOS 12)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS Legacy (device supporting up to iOS 12)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4861,82 +1873,22 @@
             "value": "iOS 구버전 (최대 iOS 12 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy (Geräte bis iOS 12)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy (appareils jusqu'à iOS 12)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy (dispositivos hasta iOS 12)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy (устройства до iOS 12)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy (dispositivos até iOS 12)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "iOS Legacy (thiết bị tối đa iOS 12)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy (أجهزة حتى iOS 12)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy (perangkat hingga iOS 12)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy (dispositivi fino a iOS 12)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy (apparaten tot iOS 12)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy (อุปกรณ์สูงสุด iOS 12)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iOS Legacy (iOS 12 sürümüne kadar cihazlar)"
           }
         }
       }
     },
     "iPadOS Legacy v6 (devices supporting up to iPadOS 26)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPadOS Legacy v6 (devices supporting up to iPadOS 26)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -4961,82 +1913,22 @@
             "value": "iPadOS 구버전 v6 (최대 iPadOS 26 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v6 (Geräte bis iPadOS 26)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v6 (appareils jusqu'à iPadOS 26)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v6 (dispositivos hasta iPadOS 26)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v6 (устройства до iPadOS 26)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v6 (dispositivos até iPadOS 26)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "iPadOS Legacy v6 (thiết bị tối đa iPadOS 26)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v6 (أجهزة حتى iPadOS 26)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v6 (perangkat hingga iPadOS 26)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v6 (dispositivi fino a iPadOS 26)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v6 (apparaten tot iPadOS 26)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v6 (อุปกรณ์สูงสุด iPadOS 26)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v6 (iPadOS 26 sürümüne kadar cihazlar)"
           }
         }
       }
     },
     "iPadOS Legacy v5 (devices supporting up to iPadOS 18)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPadOS Legacy v5 (devices supporting up to iPadOS 18)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5061,82 +1953,22 @@
             "value": "iPadOS 구버전 v5 (최대 iPadOS 18 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v5 (Geräte bis iPadOS 18)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v5 (appareils jusqu'à iPadOS 18)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v5 (dispositivos hasta iPadOS 18)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v5 (устройства до iPadOS 18)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v5 (dispositivos até iPadOS 18)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "iPadOS Legacy v5 (thiết bị tối đa iPadOS 18)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v5 (أجهزة حتى iPadOS 18)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v5 (perangkat hingga iPadOS 18)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v5 (dispositivi fino a iPadOS 18)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v5 (apparaten tot iPadOS 18)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v5 (อุปกรณ์สูงสุด iPadOS 18)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v5 (iPadOS 18 sürümüne kadar cihazlar)"
           }
         }
       }
     },
     "iPadOS Legacy v4 (devices supporting up to iPadOS 17)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPadOS Legacy v4 (devices supporting up to iPadOS 17)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5161,82 +1993,22 @@
             "value": "iPadOS 구버전 v4 (최대 iPadOS 17 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v4 (Geräte bis iPadOS 17)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v4 (appareils jusqu'à iPadOS 17)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v4 (dispositivos hasta iPadOS 17)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v4 (устройства до iPadOS 17)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v4 (dispositivos até iPadOS 17)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "iPadOS Legacy v4 (thiết bị tối đa iPadOS 17)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v4 (أجهزة حتى iPadOS 17)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v4 (perangkat hingga iPadOS 17)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v4 (dispositivi fino a iPadOS 17)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v4 (apparaten tot iPadOS 17)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v4 (อุปกรณ์สูงสุด iPadOS 17)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v4 (iPadOS 17 sürümüne kadar cihazlar)"
           }
         }
       }
     },
     "iPadOS Legacy v3 (devices supporting up to iPadOS 16)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPadOS Legacy v3 (devices supporting up to iPadOS 16)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5261,82 +2033,22 @@
             "value": "iPadOS 구버전 v3 (최대 iPadOS 16 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v3 (Geräte bis iPadOS 16)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v3 (appareils jusqu'à iPadOS 16)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v3 (dispositivos hasta iPadOS 16)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v3 (устройства до iPadOS 16)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v3 (dispositivos até iPadOS 16)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "iPadOS Legacy v3 (thiết bị tối đa iPadOS 16)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v3 (أجهزة حتى iPadOS 16)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v3 (perangkat hingga iPadOS 16)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v3 (dispositivi fino a iPadOS 16)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v3 (apparaten tot iPadOS 16)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v3 (อุปกรณ์สูงสุด iPadOS 16)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v3 (iPadOS 16 sürümüne kadar cihazlar)"
           }
         }
       }
     },
     "iPadOS Legacy v2 (devices supporting up to iPadOS 15)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPadOS Legacy v2 (devices supporting up to iPadOS 15)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5361,82 +2073,22 @@
             "value": "iPadOS 구버전 v2 (최대 iPadOS 15 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v2 (Geräte bis iPadOS 15)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v2 (appareils jusqu'à iPadOS 15)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v2 (dispositivos hasta iPadOS 15)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v2 (устройства до iPadOS 15)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v2 (dispositivos até iPadOS 15)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "iPadOS Legacy v2 (thiết bị tối đa iPadOS 15)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v2 (أجهزة حتى iPadOS 15)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v2 (perangkat hingga iPadOS 15)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v2 (dispositivi fino a iPadOS 15)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v2 (apparaten tot iPadOS 15)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v2 (อุปกรณ์สูงสุด iPadOS 15)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy v2 (iPadOS 15 sürümüne kadar cihazlar)"
           }
         }
       }
     },
     "iPadOS Legacy (devices supporting up to iOS 12)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iPadOS Legacy (devices supporting up to iOS 12)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5461,82 +2113,22 @@
             "value": "iPadOS 구버전 (최대 iOS 12 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy (Geräte bis iOS 12)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy (appareils jusqu'à iOS 12)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy (dispositivos hasta iOS 12)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy (устройства до iOS 12)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy (dispositivos até iOS 12)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "iPadOS Legacy (thiết bị tối đa iOS 12)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy (أجهزة حتى iOS 12)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy (perangkat hingga iOS 12)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy (dispositivi fino a iOS 12)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy (apparaten tot iOS 12)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy (อุปกรณ์สูงสุด iOS 12)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "iPadOS Legacy (iOS 12 sürümüne kadar cihazlar)"
           }
         }
       }
     },
     "tvOS (devices supporting tvOS 27)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tvOS (devices supporting tvOS 27)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5561,82 +2153,22 @@
             "value": "tvOS (tvOS 27 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS (Geräte mit tvOS 27)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS (appareils compatibles tvOS 27)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS (dispositivos compatibles con tvOS 27)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS (устройства с поддержкой tvOS 27)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS (dispositivos compatíveis com tvOS 27)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "tvOS (thiết bị hỗ trợ tvOS 27)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS (أجهزة تدعم tvOS 27)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS (perangkat pendukung tvOS 27)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS (dispositivi compatibili con tvOS 27)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS (apparaten met tvOS 27)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS (อุปกรณ์ที่รองรับ tvOS 27)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS (tvOS 27 destekleyen cihazlar)"
           }
         }
       }
     },
     "tvOS Legacy (devices supporting up to tvOS 26)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "tvOS Legacy (devices supporting up to tvOS 26)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5661,82 +2193,22 @@
             "value": "tvOS 구버전 (최대 tvOS 26 지원 기기)"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS Legacy (Geräte bis tvOS 26)"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS Legacy (appareils jusqu'à tvOS 26)"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS Legacy (dispositivos hasta tvOS 26)"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS Legacy (устройства до tvOS 26)"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS Legacy (dispositivos até tvOS 26)"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "tvOS Legacy (thiết bị tối đa tvOS 26)"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS Legacy (أجهزة حتى tvOS 26)"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS Legacy (perangkat hingga tvOS 26)"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS Legacy (dispositivi fino a tvOS 26)"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS Legacy (apparaten tot tvOS 26)"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS Legacy (อุปกรณ์สูงสุด tvOS 26)"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "tvOS Legacy (tvOS 26 sürümüne kadar cihazlar)"
           }
         }
       }
     },
     "macOS": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "macOS"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5761,73 +2233,7 @@
             "value": "macOS"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS"
-          }
-        },
         "vi": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "macOS"
-          }
-        },
-        "tr": {
           "stringUnit": {
             "state": "translated",
             "value": "macOS"
@@ -5837,6 +2243,12 @@
     },
     "Telegram TrollStore Channel": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Telegram TrollStore Channel"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5861,82 +2273,22 @@
             "value": "Telegram TrollStore 채널"
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telegram TrollStore-Kanal"
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Canal Telegram TrollStore"
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Canal de Telegram TrollStore"
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telegram-канал TrollStore"
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Canal do Telegram TrollStore"
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Kênh Telegram TrollStore"
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "قناة Telegram TrollStore"
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Kanal Telegram TrollStore"
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Canale Telegram TrollStore"
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telegram TrollStore-kanaal"
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "ช่อง Telegram TrollStore"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Telegram TrollStore Kanalı"
           }
         }
       }
     },
     "Read-back mismatch: expected %@, got %@.": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Read-back mismatch: expected %@, got %@."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -5961,82 +2313,22 @@
             "value": "다시 읽기 불일치: 예상 %@, 실제 %@."
           }
         },
-        "de": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rücklese-Abweichung: erwartet %@, erhalten %@."
-          }
-        },
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Incohérence de relecture : attendu %@, obtenu %@."
-          }
-        },
-        "es": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Discrepancia de relectura: esperado %@, obtenido %@."
-          }
-        },
-        "ru": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Несоответствие при перечитывании: ожидалось %@, получено %@."
-          }
-        },
-        "pt-BR": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Divergência na releitura: esperado %@, obtido %@."
-          }
-        },
         "vi": {
           "stringUnit": {
             "state": "translated",
             "value": "Đọc lại không khớp: mong đợi %@, nhận được %@."
-          }
-        },
-        "ar": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "عدم تطابق إعادة القراءة: المتوقع %@، الفعلي %@."
-          }
-        },
-        "id": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Ketidakcocokan baca ulang: diharapkan %@, didapat %@."
-          }
-        },
-        "it": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Discrepanza di rilettura: atteso %@, ottenuto %@."
-          }
-        },
-        "nl": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Terugleesverschil: verwacht %@, gekregen %@."
-          }
-        },
-        "th": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "อ่านกลับไม่ตรง: คาดว่า %@ ได้ %@"
-          }
-        },
-        "tr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Geri okuma uyumsuzluğu: beklenen %@, alınan %@."
           }
         }
       }
     },
     "Locks the update asset folder so iOS can't download updates. Turn it off to cancel a previous block. TrollStore / jailbreak install only.": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Locks the update asset folder so iOS can't download updates. Turn it off to cancel a previous block. TrollStore / jailbreak install only."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6048,11 +2340,35 @@
             "state": "translated",
             "value": "鎖定更新資源資料夾，系統無法下載更新。關閉可取消先前的封鎖。僅限巨魔／越獄安裝使用。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "更新アセットフォルダーをロックし、iOS がアップデートをダウンロードできないようにします。オフにすると以前のブロックを解除できます。TrollStore / 脱獄環境のインストール専用です。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트 에셋 폴더를 잠가 iOS가 업데이트를 다운로드하지 못하게 합니다. 끄면 이전 차단을 해제합니다. TrollStore / 탈옥 설치 전용입니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Khóa thư mục tài nguyên cập nhật để iOS không thể tải bản cập nhật. Tắt để hủy chặn trước đó. Chỉ dùng cho bản cài TrollStore / jailbreak."
+          }
         }
       }
     },
     "Updates blocked.": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Updates blocked."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6064,11 +2380,35 @@
             "state": "translated",
             "value": "已封鎖更新。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートをブロックしました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트가 차단되었습니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã chặn cập nhật."
+          }
         }
       }
     },
     "Update block removed.": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Update block removed."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6080,11 +2420,35 @@
             "state": "translated",
             "value": "已取消封鎖更新。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートのブロックを解除しました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트 차단이 해제되었습니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã bỏ chặn cập nhật."
+          }
         }
       }
     },
     "Failed: %@": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed: %@"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6096,11 +2460,35 @@
             "state": "translated",
             "value": "失敗：%@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "失敗：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "실패: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Thất bại: %@"
+          }
         }
       }
     },
     "TrollStore Permanent Update Block (Zhao Nan Method)": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrollStore Permanent Update Block (Zhao Nan Method)"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6112,11 +2500,35 @@
             "state": "translated",
             "value": "巨魔永久封鎖更新（趙楠方法）"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrollStore アップデート永久ブロック（Zhao Nan 方式）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrollStore 영구 업데이트 차단 (Zhao Nan 방식)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chặn cập nhật vĩnh viễn bằng TrollStore (phương pháp Zhao Nan)"
+          }
         }
       }
     },
     "Delayed OTA Steps": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delayed OTA Steps"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6128,11 +2540,35 @@
             "state": "translated",
             "value": "延遲 OTA 操作流程"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遅延 OTA の手順"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지연 OTA 절차"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Các bước OTA trì hoãn"
+          }
         }
       }
     },
     "If you ever used the Zhao Nan permanent update block, cancel it first with the switch in this app.": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If you ever used the Zhao Nan permanent update block, cancel it first with the switch in this app."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6144,11 +2580,35 @@
             "state": "translated",
             "value": "如果曾經使用過趙楠永久封鎖更新方法，請先用本應用程式內的開關取消封鎖。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zhao Nan 方式のアップデート永久ブロックを使ったことがある場合は、このアプリのスイッチで先に解除してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zhao Nan 방식의 영구 업데이트 차단을 사용한 적이 있다면 이 앱의 스위치로 먼저 해제하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu từng dùng phương pháp chặn cập nhật vĩnh viễn Zhao Nan, hãy hủy trước bằng công tắc trong ứng dụng này."
+          }
         }
       }
     },
     "Turn on Supervised Mode below, restart the device, then check the top of Settings shows it is supervised.": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Turn on Supervised Mode below, restart the device, then check the top of Settings shows it is supervised."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6160,11 +2620,35 @@
             "state": "translated",
             "value": "開啟下方裝置監督模式後重新啟動裝置，重新啟動後查看設定頂部是否顯示監管。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下の監督モードをオンにしてデバイスを再起動し、設定の上部に「監督下」と表示されるか確認します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아래의 감독 모드를 켜고 기기를 재시동한 뒤, 설정 상단에 감독 중이라고 표시되는지 확인하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bật Chế độ giám sát bên dưới, khởi động lại thiết bị, rồi kiểm tra đầu trang Cài đặt xem có hiển thị đang được giám sát không."
+          }
         }
       }
     },
     "Install the matching Delayed OTA profile below, then check for updates in Settings.": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install the matching Delayed OTA profile below, then check for updates in Settings."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6176,11 +2660,35 @@
             "state": "translated",
             "value": "安裝下方對應的延遲 OTA 描述檔，然後到設定裡檢查更新。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "下にある対応する遅延 OTA プロファイルをインストールし、設定でソフトウェアアップデートを確認します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "아래의 해당 지연 OTA 프로파일을 설치한 뒤 설정에서 업데이트를 확인하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cài cấu hình OTA trì hoãn tương ứng bên dưới, rồi kiểm tra cập nhật trong Cài đặt."
+          }
         }
       }
     },
     "Delete the \"tvo26 update-block profile\" in Settings > General > VPN & Device Management.": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the \"tvo26 update-block profile\" in Settings > General > VPN & Device Management."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6192,11 +2700,35 @@
             "state": "translated",
             "value": "請刪除「設定-一般-VPN 與裝置管理」裡的 tvo26 封鎖更新描述檔。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "「設定 > 一般 > VPN とデバイス管理」にある「tvo26 アップデートブロック用プロファイル」を削除します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "\"설정 > 일반 > VPN 및 기기 관리\"에서 \"tvo26 업데이트 차단 프로파일\"을 삭제하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xóa \"tvo26 update-block profile\" trong Cài đặt > Cài đặt chung > VPN & Quản lý thiết bị."
+          }
         }
       }
     },
     "If the target version doesn't appear, remove the profile, restart the device, and install the profile again.": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the target version doesn't appear, remove the profile, restart the device, and install the profile again."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6208,11 +2740,35 @@
             "state": "translated",
             "value": "如果偵測不到對應的版本更新，請移除描述檔後重新啟動，再重新安裝描述檔。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "目的のバージョンが表示されない場合は、プロファイルを削除してデバイスを再起動し、もう一度プロファイルをインストールします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "원하는 버전이 나타나지 않으면 프로파일을 제거하고 기기를 재시동한 뒤 프로파일을 다시 설치하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu không thấy phiên bản mong muốn, hãy xóa cấu hình, khởi động lại thiết bị rồi cài lại cấu hình."
+          }
         }
       }
     },
     "Got It": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Got It"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6223,12 +2779,36 @@
           "stringUnit": {
             "state": "translated",
             "value": "已了解"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "了解"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확인"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã hiểu"
           }
         }
       }
     },
     "Don't Show Again": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Don't Show Again"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6240,11 +2820,35 @@
             "state": "translated",
             "value": "不再提醒"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "次回から表示しない"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다시 표시 안 함"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không hiển thị lại"
+          }
         }
       }
     },
     "TrollStore 3.0 hasn't announced supported versions yet, update with caution! It is confirmed not to support iOS 27.": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrollStore 3.0 hasn't announced supported versions yet, update with caution! It is confirmed not to support iOS 27."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6256,11 +2860,35 @@
             "state": "translated",
             "value": "巨魔 3.0 尚未正式宣布支援版本，請謹慎更新！目前已正式宣布巨魔 3.0 不支援 iOS 27。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrollStore 3.0 は対応バージョンをまだ正式発表していません。アップデートは慎重に！TrollStore 3.0 は iOS 27 に非対応と正式発表されています。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrollStore 3.0은 아직 지원 버전을 공식 발표하지 않았습니다. 업데이트에 주의하세요! TrollStore 3.0은 iOS 27을 지원하지 않는다고 공식 발표되었습니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrollStore 3.0 chưa công bố phiên bản hỗ trợ, hãy cập nhật cẩn thận! Đã công bố TrollStore 3.0 không hỗ trợ iOS 27."
+          }
         }
       }
     },
     "No confirmed jailbreak support for iOS 27 yet either. Stay on the lowest iOS 27 version possible and don't update to the latest.": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No confirmed jailbreak support for iOS 27 yet either. Stay on the lowest iOS 27 version possible and don't update to the latest."
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6272,11 +2900,35 @@
             "state": "translated",
             "value": "iOS 27 越獄也尚未有確定支援的版本，請保持 iOS 27 盡量低的版本，請勿更新到最新版本。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 の脱獄対応もまだ確定していません。iOS 27 の可能な限り低いバージョンに留め、最新版にアップデートしないでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 탈옥 지원도 아직 확정되지 않았습니다. 가능한 한 낮은 iOS 27 버전을 유지하고 최신 버전으로 업데이트하지 마세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 cũng chưa có bản jailbreak được xác nhận. Hãy giữ phiên bản iOS 27 thấp nhất có thể và đừng cập nhật lên bản mới nhất."
+          }
         }
       }
     },
     "Make TrollStore Great Again!": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Make TrollStore Great Again!"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6287,6 +2939,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "讓巨魔再次偉大！"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrollStore をもう一度偉大に！"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrollStore를 다시 위대하게!"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Làm TrollStore vĩ đại trở lại!"
           }
         }
       }
@@ -6310,6 +2980,24 @@
             "state": "translated",
             "value": "請在 %@ 上下載"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ でダウンロード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@에서 다운로드"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tải xuống trên %@"
+          }
         }
       }
     },
@@ -6331,6 +3019,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "iOS 27 及以上不支援"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 以上では非対応"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "iOS 27 이상에서는 지원되지 않음"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không hỗ trợ trên iOS 27 trở lên"
           }
         }
       }
@@ -6354,6 +3060,24 @@
             "state": "translated",
             "value": "Alternate 需要 iOS/iPadOS 14.5+"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "代替プロファイルは iOS/iPadOS 14.5 以上が必要"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "대체 프로파일은 iOS/iPadOS 14.5 이상 필요"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bản thay thế yêu cầu iOS/iPadOS 14.5+"
+          }
         }
       }
     },
@@ -6375,6 +3099,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "不高於目前版本"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "現在のバージョン以下です"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "현재 버전보다 높지 않음"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không cao hơn phiên bản hiện tại"
           }
         }
       }
@@ -6398,6 +3140,24 @@
             "state": "translated",
             "value": "無延遲資料（離線快照）"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "遅延データなし（オフラインスナップショット）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "지연 데이터 없음(오프라인 스냅샷)"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không có dữ liệu trì hoãn (ảnh chụp ngoại tuyến)"
+          }
         }
       }
     },
@@ -6419,6 +3179,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "此版本無有效延遲天數，請重新整理後重試。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "このバージョンには有効な遅延日数がありません。更新して再試行してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 버전에는 유효한 지연 일수가 없습니다. 새로고침 후 다시 시도하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản này không có thời gian trì hoãn hợp lệ. Làm mới và thử lại."
           }
         }
       }
@@ -6442,6 +3220,24 @@
             "state": "translated",
             "value": "離線快照資料，日期可能已過期；無延遲資料的版本不能下載。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフラインのスナップショットデータです。日付は古い可能性があり、遅延データのない行はダウンロードできません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "오프라인 스냅샷 데이터입니다. 날짜가 오래되었을 수 있으며 지연 데이터가 없는 행은 다운로드할 수 없습니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dữ liệu ảnh chụp ngoại tuyến. Ngày tháng có thể đã cũ; các mục không có dữ liệu trì hoãn không thể tải xuống."
+          }
         }
       }
     },
@@ -6463,6 +3259,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "關閉自動更新，刪除 Beta 描述檔並關閉 Beta 更新。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "自動アップデートをオフにし、ベータプロファイルを削除して「ベータ版アップデート」をオフにします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "자동 업데이트를 끄고 베타 프로파일을 삭제한 뒤 베타 업데이트를 끄세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tắt cập nhật tự động, xóa mọi cấu hình beta và tắt Cập nhật beta."
           }
         }
       }
@@ -6486,6 +3300,24 @@
             "state": "translated",
             "value": "在準備升級當天安裝下方對應的延遲 OTA 描述檔，然後到設定裡檢查更新。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデートしたい当日に、下の対応する遅延 OTA プロファイルをインストールし、設定でアップデートを確認します。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트하려는 날 아래의 해당 지연 OTA 프로파일을 설치한 뒤 설정에서 업데이트를 확인하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vào ngày muốn cập nhật, hãy cài cấu hình OTA trì hoãn tương ứng bên dưới, rồi kiểm tra cập nhật trong Cài đặt."
+          }
         }
       }
     },
@@ -6507,6 +3339,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "只有設定裡顯示的正是目標版本才安裝；如果顯示更高版本，請不要安裝。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設定に目的のバージョンが正確に表示された場合のみインストールしてください。より新しいバージョンが表示された場合はインストールしないでください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설정에 정확히 원하는 버전이 표시될 때만 설치하세요. 더 높은 버전이 표시되면 설치하지 마세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Chỉ cài khi Cài đặt hiển thị đúng phiên bản mục tiêu. Nếu hiển thị phiên bản cao hơn, đừng cài."
           }
         }
       }
@@ -6530,6 +3380,24 @@
             "state": "translated",
             "value": "升級完成後，刪除延遲 OTA 描述檔並關閉監督模式。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデート後、遅延 OTA プロファイルを削除し、監督モードをオフにします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트 후 지연 OTA 프로파일을 제거하고 감독 모드를 끄세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sau khi cập nhật, hãy xóa cấu hình OTA trì hoãn và tắt Chế độ giám sát."
+          }
         }
       }
     },
@@ -6551,6 +3419,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "剩餘"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "残り"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "남음"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "còn lại"
           }
         }
       }
@@ -6574,6 +3460,24 @@
             "state": "translated",
             "value": "已開啟。請重新啟動裝置，然後再安裝描述檔。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オンにしました。デバイスを再起動してからプロファイルをインストールしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "켜짐으로 설정되었습니다. 기기를 재시동한 뒤 프로파일을 설치하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã bật. Khởi động lại thiết bị, rồi cài cấu hình."
+          }
         }
       }
     },
@@ -6595,6 +3499,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "已關閉。請重新啟動裝置生效。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "オフにしました。反映するにはデバイスを再起動してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "꺼짐으로 설정되었습니다. 적용하려면 기기를 재시동하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Đã tắt. Khởi động lại thiết bị để áp dụng."
           }
         }
       }
@@ -6618,6 +3540,24 @@
             "state": "translated",
             "value": "如果裝置已被 MDM 管理，請不要使用。下次登出或重新啟動後可能出現設定畫面。重新啟動裝置後生效。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すでに MDM で管理されている場合は使用しないでください。次のリスプリングまたは再起動後に設定画面が表示されることがあります。反映するにはデバイスを再起動してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기기가 이미 MDM으로 관리되고 있다면 사용하지 마세요. 다음 리스프링 또는 재시동 후에 설정 화면이 나타날 수 있습니다. 적용하려면 기기를 재시동하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Không dùng nếu thiết bị đã được quản lý bởi MDM. Màn hình thiết lập có thể xuất hiện sau lần respring hoặc khởi động lại tiếp theo. Khởi động lại thiết bị để áp dụng."
+          }
         }
       }
     },
@@ -6640,11 +3580,35 @@
             "state": "translated",
             "value": "在首頁開啟監督模式，重新啟動裝置，然後下載目標版本的延遲 OTA 描述檔並在設定中安裝。延遲 OTA 描述檔在 iOS 27 及以上無效。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ホームタブで監督モードをオンにし、デバイスを再起動してから、目的のバージョンの遅延 OTA プロファイルをダウンロードし、設定からインストールします。遅延 OTA プロファイルは iOS 27 以上では機能しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "홈 탭에서 감독 모드를 켜고 기기를 재시동한 뒤, 원하는 버전의 지연 OTA 프로파일을 다운로드하여 설정에서 설치하세요. 지연 OTA 프로파일은 iOS 27 이상에서 작동하지 않습니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bật Chế độ giám sát ở tab Trang chủ, khởi động lại thiết bị, rồi tải cấu hình OTA trì hoãn cho phiên bản mục tiêu và cài từ Cài đặt. Cấu hình OTA trì hoãn không hoạt động trên iOS 27 trở lên."
+          }
         }
       }
     },
     "If the version still doesn't appear, try Reset All Settings!": {
       "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If the version still doesn't appear, try Reset All Settings!"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -6655,6 +3619,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "如果實在刷不出版本！嘗試還原手機設定！"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "それでもバージョンが表示されない場合は、「すべての設定をリセット」を試してください！"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그래도 버전이 나타나지 않으면 \"모든 설정 재설정\"을 시도해 보세요!"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu vẫn không thấy phiên bản, hãy thử Đặt lại tất cả cài đặt!"
           }
         }
       }
@@ -6678,6 +3660,24 @@
             "state": "translated",
             "value": "巨魔延遲 OTA 教學，點擊展開"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrollStore 遅延 OTA ガイド（タップで展開）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrollStore 지연 OTA 가이드, 탭하여 펼치기"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hướng dẫn OTA trì hoãn TrollStore, chạm để mở rộng"
+          }
         }
       }
     },
@@ -6699,6 +3699,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "更新前建議清理越獄／巨魔環境，避免被越獄偵測。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデート前に、脱獄検出を防ぐため脱獄/TrollStore 環境を整理することをおすすめします。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트 전에 탈옥 감지를 방지하기 위해 탈옥/TrollStore 환경을 정리하는 것이 좋습니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trước khi cập nhật, nên dọn dẹp môi trường jailbreak/TrollStore để tránh bị phát hiện jailbreak."
           }
         }
       }
@@ -6722,6 +3740,24 @@
             "state": "translated",
             "value": "升級完成後，刪除延遲 OTA 描述檔並關閉監督模式。如果你沒有憑證取消監管模式，可以不取消，監管模式不影響使用。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "アップデート後、遅延 OTA プロファイルを削除し、監督モードをオフにします。監督を解除する証明書がない場合はオンのままでも問題ありません。監督モードは使用に影響しません。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "업데이트 후 지연 OTA 프로파일을 제거하고 감독 모드를 끄세요. 감독을 해제할 인증서가 없다면 그대로 두어도 됩니다. 감독 모드는 사용에 영향을 주지 않습니다."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sau khi cập nhật, hãy xóa cấu hình OTA trì hoãn và tắt Chế độ giám sát. Nếu không có chứng chỉ để gỡ giám sát, bạn có thể để nguyên; chế độ giám sát không ảnh hưởng đến việc sử dụng."
+          }
         }
       }
     },
@@ -6743,6 +3779,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "安裝"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "インストール"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "설치"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cài đặt"
           }
         }
       }
@@ -6766,6 +3820,24 @@
             "state": "translated",
             "value": "最低系統需求 iOS 14.5"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最低要件 iOS 14.5"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최소 요구 사항 iOS 14.5"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu tối thiểu iOS 14.5"
+          }
         }
       }
     },
@@ -6787,6 +3859,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "最低系統需求 iPadOS 14.5"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "最低要件 iPadOS 14.5"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "최소 요구 사항 iPadOS 14.5"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Yêu cầu tối thiểu iPadOS 14.5"
           }
         }
       }
@@ -6810,6 +3900,24 @@
             "state": "translated",
             "value": "機型：%@"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "機種：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기종: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểu máy: %@"
+          }
         }
       }
     },
@@ -6831,6 +3939,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "系統：%@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム：%@"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템: %@"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hệ thống: %@"
           }
         }
       }
@@ -6854,6 +3980,24 @@
             "state": "translated",
             "value": "機型"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "機種"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기종"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kiểu máy"
+          }
         }
       }
     },
@@ -6875,6 +4019,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "系統"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "システム"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "시스템"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hệ thống"
           }
         }
       }
@@ -6898,6 +4060,24 @@
             "state": "translated",
             "value": "如果你已經是 iOS 27 版本，已經不支援此種延遲更新方法，請使用 MDM 延遲更新方式。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すでに iOS 27 の場合は、この遅延アップデート方法は使用できません。代わりに MDM 遅延アップデート方式を使用してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미 iOS 27이라면 이 지연 업데이트 방법은 더 이상 지원되지 않습니다. 대신 MDM 지연 업데이트 방식을 사용하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu bạn đã ở iOS 27, phương pháp cập nhật trì hoãn này không còn được hỗ trợ. Hãy dùng phương pháp cập nhật trì hoãn qua MDM."
+          }
         }
       }
     },
@@ -6919,6 +4099,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "MDM 延遲更新方式教學"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MDM 遅延アップデートガイド"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "MDM 지연 업데이트 가이드"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Hướng dẫn cập nhật trì hoãn qua MDM"
           }
         }
       }
@@ -6942,6 +4140,24 @@
             "state": "translated",
             "value": "如果監督模式開啟失敗，請在簽名時將應用的 Bundle Identifier 改為憑證 ID 安裝。"
           }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "監督モードをオンにできない場合は、署名時にアプリの Bundle Identifier を証明書 ID に変更してインストールしてください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "감독 모드를 켤 수 없다면 서명할 때 앱의 Bundle Identifier를 인증서 ID로 변경하여 설치하세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nếu không bật được Chế độ giám sát, hãy ký lại ứng dụng với Bundle Identifier đổi thành ID chứng chỉ rồi cài lại."
+          }
         }
       }
     },
@@ -6963,6 +4179,24 @@
           "stringUnit": {
             "state": "translated",
             "value": "圖片預覽"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画像プレビュー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이미지 미리보기"
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Xem trước hình ảnh"
           }
         }
       }
