@@ -18,6 +18,7 @@ final class SupervisionDialog: ObservableObject {
     private init() {}
 
     func show(_ kind: Kind) {
+        print("supervised dialog: show \(kind == .enabled ? "enabled" : "failed")")
         if Thread.isMainThread {
             self.kind = kind
         } else {
@@ -26,6 +27,7 @@ final class SupervisionDialog: ObservableObject {
     }
 
     func dismiss() {
+        print("supervised dialog: dismiss")
         if Thread.isMainThread {
             self.kind = nil
         } else {
