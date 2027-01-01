@@ -383,13 +383,24 @@ private struct CountdownCard: View {
     @ViewBuilder
     private func countdownRow(_ entry: DelayedOTAEntry, now: Date) -> some View {
         VStack(alignment: .leading, spacing: 2) {
-            HStack(alignment: .firstTextBaseline) {
-                Text(entry.title)
-                    .font(.subheadline.weight(.semibold))
-                Spacer()
+            HStack(alignment: .firstTextBaseline, spacing: 6) {
+                Text("\(entry.platform) \(entry.version)")
+                    .font(.title3.weight(.semibold))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                if let build = entry.build, !build.isEmpty {
+                    Text("(\(build))")
+                        .font(.subheadline)
+                        .foregroundColor(.secondary)
+                        .lineLimit(1)
+                }
+                Spacer(minLength: 8)
                 Text(remainingText(until: entry.expiry, now: now))
                     .font(.title3.weight(.bold).monospacedDigit())
                     .foregroundColor(remainingColor(until: entry.expiry, now: now))
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.75)
+                    .layoutPriority(1)
             }
             if let expiry = entry.expiry {
                 Text("Expires \(formatDateShortTime(expiry))")
