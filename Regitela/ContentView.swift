@@ -53,6 +53,8 @@ private struct HomeView: View {
 
                 CountdownCard(store: store)
 
+                DeviceInfoCard()
+
                 OTAGuideCard()
 
                 SupervisedCard()
@@ -61,12 +63,20 @@ private struct HomeView: View {
                     UpdateBlockCard()
                 }
 
-                Label {
-                    Text("Delayed OTA profiles are not supported on iOS 27 and above. If you are on iOS 27 or above, you will not be able to use these.")
-                        .font(.footnote)
-                } icon: {
-                    Image(systemName: "exclamationmark.triangle.fill")
-                        .foregroundColor(.orange)
+                VStack(alignment: .leading, spacing: 8) {
+                    Label {
+                        Text(L("If you are already on iOS 27, this delayed update method is no longer supported. Use the MDM delay update method instead."))
+                            .font(.footnote)
+                    } icon: {
+                        Image(systemName: "exclamationmark.triangle.fill")
+                            .foregroundColor(.orange)
+                    }
+                    if let guide = URL(string: "https://t.me/TrollStorePro/5851894") {
+                        Link(destination: guide) {
+                            Label(L("MDM Delay Update Guide"), systemImage: "arrow.up.right.square")
+                                .font(.footnote.weight(.semibold))
+                        }
+                    }
                 }
                 .padding(14)
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -309,6 +319,35 @@ private struct OTAGuideSheet: View {
     }
 }
 
+// MARK: - Device info
+
+private struct DeviceInfoCard: View {
+    var body: some View {
+        HStack(alignment: .top, spacing: 12) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(L("Model"))
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                Text(DeviceInfo.modelIdentifier)
+                    .font(.subheadline.weight(.semibold))
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+
+            VStack(alignment: .trailing, spacing: 2) {
+                Text(L("System"))
+                    .font(.caption)
+                    .foregroundColor(.secondary)
+                Text(DeviceInfo.systemVersionString)
+                    .font(.subheadline.weight(.semibold))
+            }
+            .frame(maxWidth: .infinity, alignment: .trailing)
+        }
+        .padding(16)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .glassCard(cornerRadius: 18)
+    }
+}
+
 // MARK: - Countdown
 
 private struct CountdownCard: View {
@@ -335,16 +374,6 @@ private struct CountdownCard: View {
             .onReceive(timer) { date in
                 now = date
             }
-
-            Divider()
-
-            VStack(alignment: .leading, spacing: 2) {
-                Text(String(format: L("Model: %@"), DeviceInfo.modelIdentifier))
-                Text(String(format: L("System: %@"), DeviceInfo.systemVersionString))
-            }
-            .font(.footnote)
-            .foregroundColor(.secondary)
-            .frame(maxWidth: .infinity, alignment: .leading)
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
