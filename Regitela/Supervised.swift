@@ -90,9 +90,17 @@ struct SupervisedCard: View {
                 .disabled(busy)
             }
 
-            Text("Don't use this if the device is already managed by MDM. A setup screen may appear after the next respring or reboot. Restart the device to apply.")
-                .font(.footnote)
-                .foregroundColor(.secondary)
+            VStack(alignment: .leading, spacing: 6) {
+                Text(L("If Supervised Mode fails to turn on, sign the app with its Bundle Identifier changed to the certificate ID and install it again."))
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                if let preview = URL(string: "https://t.me/TrollStorePro/5851947") {
+                    Link(destination: preview) {
+                        Label(L("Image preview"), systemImage: "arrow.up.right.square")
+                            .font(.footnote.weight(.semibold))
+                    }
+                }
+            }
 
             if let status = status {
                 Text(status)

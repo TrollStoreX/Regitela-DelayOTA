@@ -6922,6 +6922,50 @@
           }
         }
       }
+    },
+    "If Supervised Mode fails to turn on, sign the app with its Bundle Identifier changed to the certificate ID and install it again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "If Supervised Mode fails to turn on, sign the app with its Bundle Identifier changed to the certificate ID and install it again."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果监督模式开启失败，请在签名的时候将应用的 Bundle Identifier 改为证书 ID 安装。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "如果監督模式開啟失敗，請在簽名時將應用的 Bundle Identifier 改為憑證 ID 安裝。"
+          }
+        }
+      }
+    },
+    "Image preview": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Image preview"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "图片预览"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "圖片預覽"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
