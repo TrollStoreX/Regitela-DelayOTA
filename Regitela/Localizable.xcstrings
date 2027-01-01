@@ -6658,6 +6658,28 @@
           }
         }
       }
+    },
+    "TrollStore Delayed OTA Guide, tap to expand": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "TrollStore Delayed OTA Guide, tap to expand"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "巨魔延迟 OTA 教程，点击展开"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "巨魔延遲 OTA 教學，點擊展開"
+          }
+        }
+      }
     }
   },
   "version": "1.0"

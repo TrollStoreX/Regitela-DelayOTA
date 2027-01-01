@@ -244,11 +244,32 @@ private struct OTAGuideSteps: View {
 }
 
 private struct OTAGuideCard: View {
+    @State private var expanded = false
+
     var body: some View {
         VStack(alignment: .leading, spacing: 10) {
-            Label(L("Delayed OTA Steps"), systemImage: "list.number")
-                .font(.headline)
-            OTAGuideSteps()
+            Button {
+                withAnimation(.easeInOut(duration: 0.2)) {
+                    expanded.toggle()
+                }
+            } label: {
+                HStack(spacing: 8) {
+                    Label(L("TrollStore Delayed OTA Guide, tap to expand"), systemImage: "list.number")
+                        .font(.title3.bold())
+                        .multilineTextAlignment(.leading)
+                    Spacer(minLength: 6)
+                    Image(systemName: expanded ? "chevron.up" : "chevron.down")
+                        .font(.body.weight(.semibold))
+                        .foregroundColor(.secondary)
+                }
+                .contentShape(Rectangle())
+            }
+            .buttonStyle(PlainButtonStyle())
+            .accessibilityLabel(L("TrollStore Delayed OTA Guide, tap to expand"))
+
+            if expanded {
+                OTAGuideSteps()
+            }
         }
         .padding(16)
         .frame(maxWidth: .infinity, alignment: .leading)
