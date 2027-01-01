@@ -117,6 +117,12 @@ private struct HomeView: View {
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .glassCard(cornerRadius: 18)
                     }
+                    if !store.homeCategories.isEmpty {
+                        Text(L("Profiles"))
+                            .font(.title3.bold())
+                            .frame(maxWidth: .infinity, alignment: .leading)
+                            .padding(.top, 4)
+                    }
                     ForEach(store.homeCategories) { category in
                         DelayedOTACategorySection(category: category, store: store)
                     }
