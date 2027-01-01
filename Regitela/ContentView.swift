@@ -427,8 +427,8 @@ private struct CountdownCard: View {
     private func remainingColor(until expiry: Date?, now: Date) -> Color {
         guard let expiry = expiry else { return .secondary }
         let seconds = expiry.timeIntervalSince(now)
-        if seconds <= 0 { return .red }
-        if seconds < 7 * 86400 { return .orange }
+        if seconds < 3 * 86400 { return .red }      // expired or under 3 days
+        if seconds < 7 * 86400 { return .orange }   // under a week
         return .primary
     }
 }
@@ -501,7 +501,9 @@ private struct DelayedOTAEntryRow: View {
                 VStack(alignment: .trailing, spacing: 2) {
                     Text(remainingDaysText(until: expiry, now: now))
                         .font(.subheadline.weight(.semibold).monospacedDigit())
-                        .foregroundColor(expiry.timeIntervalSinceNow < 7 * 86400 ? .orange : .secondary)
+                        .foregroundColor(expiry.timeIntervalSince(now) < 3 * 86400
+                                         ? .red
+                                         : (expiry.timeIntervalSince(now) < 7 * 86400 ? .orange : .secondary))
                     Text(remainingTimeText(until: expiry, now: now))
                         .font(.caption2.monospacedDigit())
                         .foregroundColor(.secondary)
