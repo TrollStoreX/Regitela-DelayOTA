@@ -376,6 +376,7 @@ private struct CountdownCard: View {
         VStack(alignment: .leading, spacing: 12) {
             Label("Delayed OTA Deadline", systemImage: "timer")
                 .font(.headline)
+                .frame(maxWidth: .infinity, alignment: .center)
 
             VStack(spacing: 12) {
                 ForEach(Array(store.countdownEntries.enumerated()), id: \.element.id) { index, entry in
