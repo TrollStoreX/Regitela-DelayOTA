@@ -763,10 +763,6 @@ private struct AboutView: View {
                     Text(version)
                         .font(.subheadline)
                         .foregroundColor(.secondary)
-                    Text("Supervised Mode switch and delayed OTA resources. All other upstream features were removed in this build.")
-                        .font(.footnote)
-                        .foregroundColor(.secondary)
-                        .multilineTextAlignment(.center)
                 }
                 .frame(maxWidth: .infinity)
                 .padding(18)
