@@ -7,6 +7,7 @@ struct ContentView: View {
     @StateObject private var store = DelayedOTAStore()
     @ObservedObject private var supervisionDialog = SupervisionDialog.shared
     @ObservedObject private var updateChecker = UpdateChecker.shared
+    @ObservedObject private var appNotice = AppNotice.shared
 
     var body: some View {
         ZStack {
@@ -49,6 +50,14 @@ struct ContentView: View {
                              onOpen: { updateChecker.openRelease(release) })
                 .transition(.opacity)
                 .zIndex(11)
+        }
+
+        if let kind = appNotice.kind {
+            AppNoticeView(kind: kind,
+                          onOpen: { AppNotice.shared.openGuide() },
+                          onCancel: { AppNotice.shared.dismiss() })
+                .transition(.opacity)
+                .zIndex(12)
         }
         }
     }
@@ -617,6 +626,13 @@ private struct DelayedOTAEntryRow: View {
     }
 
     private func download() {
+        // iOS 27 dropped delayed OTA profiles entirely: remind instead of
+        // building a profile that can't work.
+        if ProcessInfo.processInfo.operatingSystemVersion.majorVersion >= 27 {
+            print("download blocked: iOS 27+ no longer supports delayed OTA profiles")
+            AppNotice.shared.show(.ios27Unsupported)
+            return
+        }
         busy = true
         store.makeProfile(for: entry) { result in
             switch result {
