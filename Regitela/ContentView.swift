@@ -101,7 +101,7 @@ private struct HomeView: View {
                         Image(systemName: "exclamationmark.triangle.fill")
                             .foregroundColor(.orange)
                     }
-                    if let guide = URL(string: "https://t.me/TrollStorePro/5851894") {
+                    if let guide = URL(string: "https://t.me/iOS_TrollStore/8716") {
                         Link(destination: guide) {
                             Label(L("MDM Delay Update Guide"), systemImage: "arrow.up.right.square")
                                 .font(.footnote.weight(.semibold))
