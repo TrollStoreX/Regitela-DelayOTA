@@ -560,11 +560,19 @@ private struct DelayedOTAEntryRow: View {
                     }
                 }
             } else {
-                Image(systemName: "nosign")
-                    .font(.title3)
-                    .foregroundColor(Color.secondary.opacity(0.5))
-                    .frame(width: 32, height: 30)
-                    .accessibilityLabel(L("Not supported"))
+                // Same glass button chrome as the download button (iOS 26+
+                // liquid glass) so both icons line up, but disabled so it
+                // can't be tapped.
+                Button {
+                } label: {
+                    Image(systemName: "nosign")
+                        .font(.title3)
+                        .foregroundColor(Color.secondary.opacity(0.5))
+                        .frame(width: 32, height: 30)
+                }
+                .glassButtonStyle()
+                .disabled(true)
+                .accessibilityLabel(L("Not supported"))
             }
         }
         .padding(.vertical, 8)
