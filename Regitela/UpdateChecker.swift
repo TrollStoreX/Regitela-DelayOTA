@@ -61,11 +61,12 @@ final class UpdateChecker: ObservableObject {
             }
             let currentVersion = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "0"
             let currentBuild = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "0"
+            // Only the marketing version is compared: the "-buildNN" part of
+            // the tag is the GitHub Actions run number, not CFBundleVersion,
+            // so it can never be matched against the local build number.
             let versionCompare = DelayedOTAEntry.compareVersions(remote.version, currentVersion)
-            let remoteBuild = Int(remote.build) ?? 0
-            let localBuild = Int(currentBuild) ?? 0
-            let isNewer = versionCompare > 0 || (versionCompare == 0 && remoteBuild > localBuild)
-            print("update check: local \(currentVersion) (\(currentBuild)), remote \(remote.version) (\(remote.build)) -> \(isNewer ? "newer" : "up to date")")
+            let isNewer = versionCompare > 0
+            print("update check: local \(currentVersion) (\(currentBuild)), remote \(remote.version) (tag \(tag)) -> \(isNewer ? "newer" : "up to date")")
             guard isNewer else { return }
             if UserDefaults.standard.string(forKey: Self.skippedKey) == tag {
                 print("update check: \(tag) skipped by user")
@@ -114,7 +115,7 @@ struct UpdateNoticeView: View {
                 Text(L("New version available"))
                     .font(.headline)
                     .multilineTextAlignment(.center)
-                Text(String(format: L("Version %@ (%@) is available. Open the release page to update."), release.version, release.build))
+                Text(String(format: L("Version %@ is available. Tap Go to Download to get it."), release.version))
                     .font(.subheadline)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)

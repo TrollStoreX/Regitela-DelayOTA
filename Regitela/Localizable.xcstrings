@@ -4760,6 +4760,46 @@
           }
         }
       }
+    },
+    "Version %@ is available. Tap Go to Download to get it.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Version %@ is available. Tap Go to Download to get it."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新版本 %@ 已发布，点击「前往下载」获取。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "新版本 %@ 已發佈，點擊「前往下載」獲取。"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "バージョン %@ が公開されました。「ダウンロードへ」から入手してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "버전 %@이 출시되었습니다. \"다운로드로 이동\"에서 받으세요."
+          }
+        },
+        "vi": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Phiên bản %@ đã có. Nhấn \"Đi đến tải xuống\" để tải về."
+          }
+        }
+      }
     }
   },
   "version": "1.0"
