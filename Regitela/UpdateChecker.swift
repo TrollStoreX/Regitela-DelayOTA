@@ -18,7 +18,10 @@ final class UpdateChecker: ObservableObject {
 
     @Published var available: Release?
 
-    private static let latestURL = URL(string: "https://api.github.com/repos/TrollStoreX/Regitela-DelayOTA/releases/latest")!
+    /// Public releases Atom feed: not subject to the GitHub API rate limit
+    /// (api.github.com returns 403 "rate limit exceeded" for many users/IPs,
+    /// which silently broke the check before).
+    private static let feedURL = URL(string: "https://github.com/TrollStoreX/Regitela-DelayOTA/releases.atom")!
     /// Where "Go to Download" sends the user.
     static let downloadPageURL = URL(string: "https://t.me/iOS_TrollStore/8697")!
     private static let skippedKey = "skippedUpdateTag"
@@ -38,21 +41,24 @@ final class UpdateChecker: ObservableObject {
     }
 
     private func dispatchCheck() {
-        var request = URLRequest(url: Self.latestURL)
+        var request = URLRequest(url: Self.feedURL)
         request.timeoutInterval = 12
         request.cachePolicy = .reloadIgnoringLocalCacheData
         request.setValue("DelayedOTA", forHTTPHeaderField: "User-Agent")
-        request.setValue("application/vnd.github+json", forHTTPHeaderField: "Accept")
 
         URLSession.shared.dataTask(with: request) { data, response, error in
             if let error = error {
                 print("update check failed: \(error.localizedDescription)")
                 return
             }
+            if let http = response as? HTTPURLResponse, !(200..<300).contains(http.statusCode) {
+                print("update check: HTTP \(http.statusCode)")
+                return
+            }
             guard let data = data,
-                  let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-                  let tag = json["tag_name"] as? String else {
-                print("update check: unexpected response")
+                  let feed = String(data: data, encoding: .utf8),
+                  let tag = Self.latestTag(inFeed: feed) else {
+                print("update check: cannot find a release in the feed")
                 return
             }
             guard let remote = Self.parse(tag: tag) else {
@@ -77,6 +83,18 @@ final class UpdateChecker: ObservableObject {
                 self.available = release
             }
         }.resume()
+    }
+
+    /// First <entry> of the Atom feed is the latest release; the tag is in
+    /// its link href: .../releases/tag/v1.5.0-build27
+    private static func latestTag(inFeed xml: String) -> String? {
+        guard let entryRange = xml.range(of: "<entry>") else { return nil }
+        let entry = xml[entryRange.upperBound...]
+        guard let linkRange = entry.range(of: "/releases/tag/") else { return nil }
+        let rest = entry[linkRange.upperBound...]
+        guard let end = rest.firstIndex(where: { $0 == "\"" || $0 == "<" }) else { return nil }
+        let tag = String(rest[rest.startIndex..<end]).trimmingCharacters(in: .whitespacesAndNewlines)
+        return tag.isEmpty ? nil : tag
     }
 
     private static func parse(tag: String) -> (version: String, build: String)? {
