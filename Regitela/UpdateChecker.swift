@@ -19,6 +19,8 @@ final class UpdateChecker: ObservableObject {
     @Published var available: Release?
 
     private static let latestURL = URL(string: "https://api.github.com/repos/TrollStoreX/Regitela-DelayOTA/releases/latest")!
+    /// Where "Go to Download" sends the user.
+    static let downloadPageURL = URL(string: "https://t.me/iOS_TrollStore/8697")!
     private static let skippedKey = "skippedUpdateTag"
     private var started = false
 
@@ -49,9 +51,7 @@ final class UpdateChecker: ObservableObject {
             }
             guard let data = data,
                   let json = try? JSONSerialization.jsonObject(with: data) as? [String: Any],
-                  let tag = json["tag_name"] as? String,
-                  let urlString = json["html_url"] as? String,
-                  let url = URL(string: urlString) else {
+                  let tag = json["tag_name"] as? String else {
                 print("update check: unexpected response")
                 return
             }
@@ -71,7 +71,7 @@ final class UpdateChecker: ObservableObject {
                 print("update check: \(tag) skipped by user")
                 return
             }
-            let release = Release(tag: tag, version: remote.version, build: remote.build, url: url)
+            let release = Release(tag: tag, version: remote.version, build: remote.build, url: Self.downloadPageURL)
             DispatchQueue.main.async {
                 self.available = release
             }
@@ -121,7 +121,7 @@ struct UpdateNoticeView: View {
                     .fixedSize(horizontal: false, vertical: true)
 
                 Button(action: onOpen) {
-                    Text(L("Go to Update"))
+                    Text(L("Go to Download"))
                         .font(.body.weight(.semibold))
                         .frame(maxWidth: .infinity)
                         .padding(.vertical, 11)
@@ -133,7 +133,7 @@ struct UpdateNoticeView: View {
                 .buttonStyle(PlainButtonStyle())
 
                 Button(action: onLater) {
-                    Text(L("Later"))
+                    Text(L("Don't Show Again"))
                         .font(.body)
                         .foregroundColor(.secondary)
                         .frame(maxWidth: .infinity)
