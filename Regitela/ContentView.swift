@@ -6,6 +6,7 @@ struct ContentView: View {
     @StateObject private var console = Console()
     @StateObject private var store = DelayedOTAStore()
     @ObservedObject private var supervisionDialog = SupervisionDialog.shared
+    @ObservedObject private var updateChecker = UpdateChecker.shared
 
     var body: some View {
         ZStack {
@@ -31,6 +32,7 @@ struct ContentView: View {
         .onAppear {
             console.start()
             store.load()
+            updateChecker.checkIfNeeded()
         }
 
         if let kind = supervisionDialog.kind {
@@ -39,6 +41,14 @@ struct ContentView: View {
             }
             .transition(.opacity)
             .zIndex(10)
+        }
+
+        if let release = updateChecker.available {
+            UpdateNoticeView(release: release,
+                             onLater: { updateChecker.snooze(release) },
+                             onOpen: { updateChecker.openRelease(release) })
+                .transition(.opacity)
+                .zIndex(11)
         }
         }
     }
